@@ -33,7 +33,18 @@ for (const distance of RINGS) {
 }
 
 // `color` is any CSS colour. Default white; the hero uses the brand red.
-export function WebPattern({ className, color = "white" }: { className?: string; color?: string }) {
+// `animated` makes every line draw itself once on load. pathLength={1} lets one dash value
+// (stroke-dasharray: 1) fit every line, whatever its real length.
+export function WebPattern({
+  className,
+  color = "white",
+  animated = false,
+}: {
+  className?: string;
+  color?: string;
+  animated?: boolean;
+}) {
+  const lineClass = animated ? "animate-draw [stroke-dasharray:1] motion-reduce:animate-none" : undefined;
   return (
     <svg
       aria-hidden
@@ -46,12 +57,12 @@ export function WebPattern({ className, color = "white" }: { className?: string;
     >
       <g strokeOpacity={0.28} strokeWidth={1.4}>
         {SPOKES.map((path) => (
-          <path key={path} d={path} />
+          <path key={path} d={path} pathLength={1} className={lineClass} />
         ))}
       </g>
       <g strokeOpacity={0.2} strokeWidth={1}>
         {THREADS.map((path) => (
-          <path key={path} d={path} />
+          <path key={path} d={path} pathLength={1} className={lineClass} />
         ))}
       </g>
     </svg>

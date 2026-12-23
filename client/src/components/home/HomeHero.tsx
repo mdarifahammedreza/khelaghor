@@ -11,7 +11,7 @@ export function HomeHero() {
   return (
     <section className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_75%_35%,oklch(0.24_0.07_262),oklch(0.1_0.03_262)_70%)]">
       {/* Night scene made only from code: red web lines, a blue electric bolt and two soft glows. */}
-      <WebPattern color="oklch(0.62 0.22 25)" />
+      <WebPattern color="oklch(0.62 0.22 25)" animated />
       {/* On narrow phones the bolt sits behind the text, so it is dimmed there. The opacity is on a
           wrapper because the flicker animation sets the bolt's own opacity and would override it. */}
       <div className="absolute inset-0 -z-10 opacity-35 sm:opacity-100">
