@@ -1,6 +1,7 @@
 "use client";
 
 import { ErrorState } from "@/components/common/ErrorState";
+import { GlowBlobs } from "@/components/common/GlowBlobs";
 import { StatCards } from "@/components/dashboard/StatCards";
 import { StatsCharts } from "@/components/dashboard/StatsCharts";
 import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
@@ -25,7 +26,11 @@ export default function DashboardOverviewPage() {
       {isError && <ErrorState error={error} onRetry={() => refetch()} />}
       {data && (
         <>
-          <StatCards cards={data.data.cards} />
+          {/* Colour blobs behind the glass stat cards. overflow-hidden stops the blobs from widening the page on mobile. */}
+          <div className="relative isolate overflow-hidden rounded-2xl p-1">
+            <GlowBlobs />
+            <StatCards cards={data.data.cards} />
+          </div>
           <StatsCharts stats={data.data} />
         </>
       )}

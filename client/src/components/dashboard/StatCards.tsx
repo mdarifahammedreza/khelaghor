@@ -45,7 +45,7 @@ export function StatCards({ cards }: { cards: Stats["cards"] }) {
         const Icon = ICONS[card.label] ?? ChartNoAxesColumnIcon;
         return (
           <StaggerItem key={card.label}>
-            <Card className="h-full transition-shadow hover:shadow-md">
+            <Card className="h-full border-white/70 bg-white/60 backdrop-blur-md transition-shadow hover:shadow-md">
               <CardContent className="space-y-3">
                 <span className={`flex size-10 items-center justify-center rounded-xl ${TONES[index % TONES.length]}`}>
                   <Icon className="size-5" />
