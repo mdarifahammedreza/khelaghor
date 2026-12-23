@@ -24,7 +24,7 @@ export function HomeHero() {
 
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 text-white sm:py-28">
         <div className="animate-fade-up motion-reduce:animate-none">
-          <p className="inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1 text-sm font-medium text-lime">
+          <p className="inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1 backdrop-blur-md text-sm font-medium text-lime">
             <ZapIcon className="size-4" /> Football, cricket and badminton in Dhaka
           </p>
         </div>
@@ -55,7 +55,7 @@ export function HomeHero() {
             </Button>
           </form>
         </div>
-        <ul className="flex animate-fade-up flex-wrap gap-x-6 gap-y-2 text-sm text-white/80 [animation-delay:250ms] motion-reduce:animate-none">
+        <ul className="flex animate-fade-up flex-wrap gap-x-6 gap-y-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/90 backdrop-blur-md [animation-delay:250ms] motion-reduce:animate-none">
           {PROMISES.map((item) => (
             <li key={item} className="flex items-center gap-2">
               <CheckCircle2Icon className="size-4 text-lime" /> {item}
