@@ -1,0 +1,87 @@
+"use client";
+
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { MenuIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { useAuth } from "@/providers/AuthProvider";
+import { NAV_ITEMS, type NavItem } from "./nav-items";
+
+function SidebarLinks({ items }: { items: NavItem[] }) {
+  const pathname = usePathname();
+
+  return (
+    <nav className="flex flex-col gap-1">
+      {items.map((item) => {
+        // "/dashboard" is active only on itself; other links also match their sub pages.
+        const isActive = item.href === "/dashboard" ? pathname === item.href : pathname.startsWith(item.href);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground",
+              isActive && "bg-primary/10 text-primary",
+            )}
+          >
+            <item.icon className="size-4" /> {item.label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function DashboardShell({ children }: { children: ReactNode }) {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading || !user) {
+    return (
+      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-8">
+        <Skeleton className="hidden h-64 w-56 lg:block" />
+        <Skeleton className="h-96 flex-1" />
+      </div>
+    );
+  }
+
+  const items = NAV_ITEMS[user.role];
+
+  return (
+    <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6">
+      <aside className="hidden w-56 shrink-0 lg:block">
+        <div className="sticky top-20 space-y-4">
+          <div className="px-3">
+            <p className="font-semibold">{user.name}</p>
+            <p className="text-xs text-muted-foreground">{user.role}</p>
+          </div>
+          <SidebarLinks items={items} />
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1 space-y-6">
+        {/* Below lg the sidebar becomes a drawer. */}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" size="sm" className="lg:hidden">
+              <MenuIcon /> Dashboard menu
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="w-64">
+            <SheetHeader>
+              <SheetTitle>{user.name}</SheetTitle>
+            </SheetHeader>
+            <div className="px-4">
+              <SidebarLinks items={items} />
+            </div>
+          </SheetContent>
+        </Sheet>
+        {children}
+      </div>
+    </div>
+  );
+}
