@@ -4,7 +4,10 @@ import { cn } from "@/lib/utils";
 // Each bolt is a hand-picked zig-zag of points. It is drawn twice: a thick blurred copy for the
 // glow, then a thin bright copy on top for the hot core. The whole thing flickers now and then.
 
-const MAIN_BOLT = "1210,-10 1120,70 1150,110 1040,190 1080,230 960,320 1000,350 870,450 900,480 760,610";
+// Small back-steps between the big turns make the edge look rough, like real lightning.
+const MAIN_BOLT =
+  "1210,-10 1170,30 1185,48 1120,70 1135,88 1150,110 1095,140 1105,158 1040,190 1062,205 1080,230 " +
+  "1020,270 1030,290 960,320 985,332 1000,350 940,390 948,410 870,450 888,462 900,480 840,520 852,540 760,610";
 const BRANCHES = [
   "1040,190 990,180 950,220 900,215",
   "960,320 1010,390 990,430 1040,500",
