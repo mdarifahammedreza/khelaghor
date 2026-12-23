@@ -4,3 +4,8 @@
 export function hardNavigate(path: string) {
   window.location.assign(path);
 }
+
+// Leave our site for the SSLCommerz hosted payment page. The URL comes from our own server.
+export function goToPaymentPage(url: string) {
+  window.location.assign(url);
+}
