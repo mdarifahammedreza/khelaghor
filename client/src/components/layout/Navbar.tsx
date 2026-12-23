@@ -7,6 +7,8 @@ import { MenuIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/providers/AuthProvider";
+import { UserMenu } from "./UserMenu";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -16,6 +18,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
+  const { user, isLoading, logout } = useAuth();
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
@@ -42,12 +45,18 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
-          <Button variant="ghost" asChild>
-            <Link href="/login">Login</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/register">Register</Link>
-          </Button>
+          {/* While /auth/me loads we show nothing, so Login doesn't flash for a logged-in user. */}
+          {!isLoading && user && <UserMenu user={user} />}
+          {!isLoading && !user && (
+            <>
+              <Button variant="ghost" asChild>
+                <Link href="/login">Login</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/register">Register</Link>
+              </Button>
+            </>
+          )}
         </div>
 
         {/* Mobile menu: a drawer from the right below the md breakpoint. */}
@@ -67,12 +76,20 @@ export function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link href="/login" className="rounded-md px-3 py-2 hover:bg-muted">
-                Login
-              </Link>
-              <Link href="/register" className="rounded-md px-3 py-2 hover:bg-muted">
-                Register
-              </Link>
+              {user ? (
+                <button type="button" onClick={logout} className="rounded-md px-3 py-2 text-left hover:bg-muted">
+                  Logout ({user.name})
+                </button>
+              ) : (
+                <>
+                  <Link href="/login" className="rounded-md px-3 py-2 hover:bg-muted">
+                    Login
+                  </Link>
+                  <Link href="/register" className="rounded-md px-3 py-2 hover:bg-muted">
+                    Register
+                  </Link>
+                </>
+              )}
             </nav>
           </SheetContent>
         </Sheet>
