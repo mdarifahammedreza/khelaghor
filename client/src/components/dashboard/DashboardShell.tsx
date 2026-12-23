@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { MenuIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -39,6 +39,16 @@ function SidebarLinks({ items }: { items: NavItem[] }) {
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const { user, isLoading } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  // proxy.ts only checks that a cookie exists. If the token is expired or the user was deleted,
+  // /auth/me returns no user, so send them to login instead of showing an empty dashboard.
+  useEffect(() => {
+    if (!isLoading && !user) {
+      router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+    }
+  }, [isLoading, user, router, pathname]);
 
   if (isLoading || !user) {
     return (
