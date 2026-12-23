@@ -1,0 +1,80 @@
+# Production-like stack: Postgres + API + web, built from the "prod" Dockerfile targets.
+#   cp .env.example .env    # then fill in the real values
+#   docker compose up --build -d
+# Web: http://localhost:3000   API: http://localhost:5000
+name: khelaghor
+
+# Both the migrate step and the API talk to the same database. "db" is the Postgres service name.
+x-database: &database
+  DATABASE_URL: postgresql://khelaghor:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/khelaghor
+  DIRECT_URL: postgresql://khelaghor:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/khelaghor
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: khelaghor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: khelaghor
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U khelaghor -d khelaghor"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # Runs once, then exits: applies migrations, and seeds demo data only if the database is empty.
+  # It uses the "build" target because that one still has the Prisma CLI and tsx.
+  migrate:
+    build:
+      context: ./server
+      target: build
+    command: sh -c "npx prisma migrate deploy && npx tsx prisma/seed-if-empty.ts"
+    environment:
+      <<: *database
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./server
+      target: prod
+    environment:
+      <<: *database
+      NODE_ENV: production
+      PORT: 5000
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (32+ characters)}
+      JWT_EXPIRES_IN: 7d
+      CLIENT_URL: http://localhost:${WEB_PORT:-3000}
+      SERVER_URL: http://localhost:${API_PORT:-5000}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-google-login-not-configured}
+      SSLC_STORE_ID: ${SSLC_STORE_ID:?set SSLC_STORE_ID in .env}
+      SSLC_STORE_PASS: ${SSLC_STORE_PASS:?set SSLC_STORE_PASS in .env}
+      SSLC_IS_LIVE: "false"
+    # Published so SSLCommerz can reach the payment callback URLs on SERVER_URL.
+    ports:
+      - "${API_PORT:-5000}:5000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./client
+      target: prod
+      args:
+        # The browser calls /api on the web container, which forwards to the API container.
+        API_URL: http://api:5000
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db_data:
