@@ -1,9 +1,9 @@
 "use client";
 
 import { ErrorState } from "@/components/common/ErrorState";
-import { PageHeader } from "@/components/dashboard/PageHeader";
 import { StatCards } from "@/components/dashboard/StatCards";
 import { StatsCharts } from "@/components/dashboard/StatsCharts";
+import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
 import { StatsSkeleton } from "@/components/common/Skeletons";
 import { useStats } from "@/hooks/useStats";
 import { useAuth } from "@/providers/AuthProvider";
@@ -20,7 +20,7 @@ export default function DashboardOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title={`Welcome, ${user?.name ?? ""}`} description={user ? SUBTITLES[user.role] : undefined} />
+      {user && <WelcomeBanner user={user} subtitle={SUBTITLES[user.role]} />}
       {isLoading && <StatsSkeleton />}
       {isError && <ErrorState error={error} onRetry={() => refetch()} />}
       {data && (
