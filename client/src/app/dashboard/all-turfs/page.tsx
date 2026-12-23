@@ -28,20 +28,23 @@ function TurfRow({ turf }: { turf: AdminTurf }) {
 
   return (
     <TableRow>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <Link href={`/turfs/${turf.id}`} className="font-medium hover:underline">
           {turf.name}
         </Link>
         <p className="text-xs text-muted-foreground">
           {turf.area} · {SPORT_LABELS[turf.sport]}
         </p>
+        <p className="text-xs text-muted-foreground sm:hidden">
+          {formatPrice(turf.pricePerHour)} · {turf.isActive ? "Visible" : "Hidden"}
+        </p>
       </TableCell>
       <TableCell className="hidden md:table-cell">
         <p>{turf.owner.name}</p>
         <p className="text-xs text-muted-foreground">{turf.owner.email}</p>
       </TableCell>
-      <TableCell>{formatPrice(turf.pricePerHour)}</TableCell>
-      <TableCell>{turf.isActive ? <Badge>Visible</Badge> : <Badge variant="secondary">Hidden</Badge>}</TableCell>
+      <TableCell className="hidden sm:table-cell">{formatPrice(turf.pricePerHour)}</TableCell>
+      <TableCell className="hidden sm:table-cell">{turf.isActive ? <Badge>Visible</Badge> : <Badge variant="secondary">Hidden</Badge>}</TableCell>
       <TableCell>
         <div className="flex justify-end gap-2">
           <Button
@@ -99,8 +102,8 @@ function AllTurfs() {
                 <TableRow>
                   <TableHead>Turf</TableHead>
                   <TableHead className="hidden md:table-cell">Owner</TableHead>
-                  <TableHead>Price</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden sm:table-cell">Price</TableHead>
+                  <TableHead className="hidden sm:table-cell">Status</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>

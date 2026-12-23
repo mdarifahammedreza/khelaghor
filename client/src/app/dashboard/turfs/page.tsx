@@ -41,19 +41,23 @@ function TurfRow({ turf }: { turf: Turf }) {
 
   return (
     <TableRow>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <Link href={`/turfs/${turf.id}`} className="font-medium hover:underline">
           {turf.name}
         </Link>
         <p className="text-xs text-muted-foreground">{turf.area}</p>
+        {/* On phones the hidden columns are shown here instead. */}
+        <p className="text-xs text-muted-foreground sm:hidden">
+          {SPORT_LABELS[turf.sport]} · {turf._count?.bookings ?? 0} bookings · {turf.isActive ? "Visible" : "Hidden"}
+        </p>
       </TableCell>
-      <TableCell>{SPORT_LABELS[turf.sport]}</TableCell>
+      <TableCell className="hidden sm:table-cell">{SPORT_LABELS[turf.sport]}</TableCell>
       <TableCell>{formatPrice(turf.pricePerHour)}</TableCell>
       <TableCell className="hidden whitespace-nowrap xl:table-cell">
         {formatHour(turf.openHour)} - {formatHour(turf.closeHour)}
       </TableCell>
-      <TableCell>{turf._count?.bookings ?? 0}</TableCell>
-      <TableCell>
+      <TableCell className="hidden sm:table-cell">{turf._count?.bookings ?? 0}</TableCell>
+      <TableCell className="hidden sm:table-cell">
         {turf.isActive ? <Badge>Visible</Badge> : <Badge variant="secondary">Hidden</Badge>}
       </TableCell>
       <TableCell>
@@ -118,11 +122,11 @@ function MyTurfs() {
             <TableHeader>
               <TableRow>
                 <TableHead>Turf</TableHead>
-                <TableHead>Sport</TableHead>
+                <TableHead className="hidden sm:table-cell">Sport</TableHead>
                 <TableHead>Price</TableHead>
                 <TableHead className="hidden xl:table-cell">Hours</TableHead>
-                <TableHead>Bookings</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead className="hidden sm:table-cell">Bookings</TableHead>
+                <TableHead className="hidden sm:table-cell">Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>

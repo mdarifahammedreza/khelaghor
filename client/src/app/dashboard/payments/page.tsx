@@ -62,7 +62,7 @@ function Payments() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Transaction</TableHead>
-                  <TableHead>Player</TableHead>
+                  <TableHead className="hidden sm:table-cell">Player</TableHead>
                   <TableHead className="hidden lg:table-cell">Booking</TableHead>
                   <TableHead>Amount</TableHead>
                   <TableHead>Payment</TableHead>
@@ -75,8 +75,9 @@ function Payments() {
                     <TableCell>
                       <p className="font-mono text-xs">{payment.tranId}</p>
                       <p className="text-xs text-muted-foreground">{formatDate(payment.createdAt)}</p>
+                      <p className="text-xs text-muted-foreground sm:hidden">{payment.booking.player.name}</p>
                     </TableCell>
-                    <TableCell>
+                    <TableCell className="hidden sm:table-cell">
                       <p>{payment.booking.player.name}</p>
                       <p className="text-xs text-muted-foreground">{payment.booking.player.email}</p>
                     </TableCell>

@@ -30,11 +30,16 @@ function UserRow({ user, isMe }: { user: User; isMe: boolean }) {
 
   return (
     <TableRow>
-      <TableCell>
+      <TableCell className="whitespace-normal">
         <p className="font-medium">
           {user.name} {isMe && <span className="text-xs text-muted-foreground">(you)</span>}
         </p>
-        <p className="text-xs text-muted-foreground">{user.email}</p>
+        <p className="text-xs break-all text-muted-foreground">{user.email}</p>
+        {user.isBlocked && (
+          <Badge variant="destructive" className="mt-1 sm:hidden">
+            Blocked
+          </Badge>
+        )}
       </TableCell>
       <TableCell>
         {/* An admin can't change his own role (the server also blocks it). */}
@@ -48,7 +53,7 @@ function UserRow({ user, isMe }: { user: User; isMe: boolean }) {
             )
           }
         >
-          <SelectTrigger className="w-32" aria-label={`Role of ${user.name}`}>
+          <SelectTrigger className="w-28 sm:w-32" aria-label={`Role of ${user.name}`}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -61,7 +66,7 @@ function UserRow({ user, isMe }: { user: User; isMe: boolean }) {
         </Select>
       </TableCell>
       <TableCell className="hidden md:table-cell">{formatDate(user.createdAt)}</TableCell>
-      <TableCell>{user.isBlocked ? <Badge variant="destructive">Blocked</Badge> : <Badge variant="secondary">Active</Badge>}</TableCell>
+      <TableCell className="hidden sm:table-cell">{user.isBlocked ? <Badge variant="destructive">Blocked</Badge> : <Badge variant="secondary">Active</Badge>}</TableCell>
       <TableCell className="text-right">
         {!isMe && (
           <ConfirmDialog
@@ -141,7 +146,7 @@ function UsersTable() {
                   <TableHead>User</TableHead>
                   <TableHead>Role</TableHead>
                   <TableHead className="hidden md:table-cell">Joined</TableHead>
-                  <TableHead>Status</TableHead>
+                  <TableHead className="hidden sm:table-cell">Status</TableHead>
                   <TableHead className="text-right">Action</TableHead>
                 </TableRow>
               </TableHeader>
