@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { EmptyState } from "@/components/common/EmptyState";
 import { ErrorState } from "@/components/common/ErrorState";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { Pagination } from "@/components/common/Pagination";
 import { TurfCard, TurfGridSkeleton } from "@/components/turfs/TurfCard";
 import { TurfFilters } from "@/components/turfs/TurfFilters";
@@ -55,11 +56,13 @@ export function TurfListing() {
       )}
       {data && data.data.length > 0 && (
         <>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {data.data.map((turf) => (
-              <TurfCard key={turf.id} turf={turf} />
+              <StaggerItem key={turf.id}>
+                <TurfCard turf={turf} />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
           <Pagination
             page={data.meta.page}
             totalPages={data.meta.totalPages}

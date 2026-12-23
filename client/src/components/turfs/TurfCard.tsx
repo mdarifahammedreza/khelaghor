@@ -11,7 +11,7 @@ import type { Turf } from "@/types";
 
 export function TurfCard({ turf }: { turf: Turf }) {
   return (
-    <Card className="overflow-hidden pt-0">
+    <Card className="group overflow-hidden pt-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none">
       <div className="relative aspect-video bg-muted">
         {turf.images[0] && (
           <Image
@@ -19,7 +19,7 @@ export function TurfCard({ turf }: { turf: Turf }) {
             alt={turf.name}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
           />
         )}
         <Badge className="absolute top-3 left-3">{SPORT_LABELS[turf.sport]}</Badge>
