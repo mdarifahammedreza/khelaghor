@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { authRouter } from './modules/auth/auth.routes';
 import { bookingsRouter } from './modules/bookings/bookings.routes';
 import { ownerRouter } from './modules/owner/owner.routes';
+import { statsRouter } from './modules/stats/stats.routes';
 import { turfsRouter } from './modules/turfs/turfs.routes';
 
 // Every module router is mounted here under /api.
@@ -16,3 +17,4 @@ apiRouter.use('/auth', authRouter);
 apiRouter.use('/turfs', turfsRouter);
 apiRouter.use('/owner', ownerRouter);
 apiRouter.use('/bookings', bookingsRouter);
+apiRouter.use('/stats', statsRouter);
