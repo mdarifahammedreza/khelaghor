@@ -1,32 +1,38 @@
 import Link from "next/link";
+import { MailIcon, MapPinIcon, VolleyballIcon } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t bg-muted/40">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-3">
+    <footer className="mt-auto bg-pitch text-pitch-foreground">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
         <div>
-          <p className="text-lg font-bold text-primary">KhelaGhor</p>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="flex items-center gap-2 font-heading text-lg font-extrabold">
+            <span className="flex size-8 items-center justify-center rounded-lg bg-lime text-lime-foreground">
+              <VolleyballIcon className="size-5" />
+            </span>
+            KhelaGhor
+          </p>
+          <p className="mt-3 text-sm text-pitch-foreground/70">
             Book football, cricket and badminton turfs in Dhaka. Pay online, no double booking.
           </p>
         </div>
         <div>
-          <p className="font-semibold">Explore</p>
-          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <li><Link href="/turfs" className="hover:text-foreground">All turfs</Link></li>
-            <li><Link href="/register" className="hover:text-foreground">List your turf</Link></li>
-            <li><Link href="/dashboard" className="hover:text-foreground">Dashboard</Link></li>
+          <p className="font-semibold text-lime">Explore</p>
+          <ul className="mt-3 space-y-2 text-sm text-pitch-foreground/70">
+            <li><Link href="/turfs" className="hover:text-white">All turfs</Link></li>
+            <li><Link href="/register" className="hover:text-white">List your turf</Link></li>
+            <li><Link href="/dashboard" className="hover:text-white">Dashboard</Link></li>
           </ul>
         </div>
         <div>
-          <p className="font-semibold">Contact</p>
-          <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <li>Dhaka, Bangladesh</li>
-            <li>support@khelaghor.dev</li>
+          <p className="font-semibold text-lime">Contact</p>
+          <ul className="mt-3 space-y-2 text-sm text-pitch-foreground/70">
+            <li className="flex items-center gap-2"><MapPinIcon className="size-4" /> Dhaka, Bangladesh</li>
+            <li className="flex items-center gap-2"><MailIcon className="size-4" /> support@khelaghor.dev</li>
           </ul>
         </div>
       </div>
-      <p className="border-t py-4 text-center text-xs text-muted-foreground">
+      <p className="border-t border-white/10 py-4 text-center text-xs text-pitch-foreground/60">
         © {new Date().getFullYear()} KhelaGhor. All rights reserved.
       </p>
     </footer>
