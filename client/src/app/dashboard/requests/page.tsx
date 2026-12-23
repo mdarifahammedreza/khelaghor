@@ -13,7 +13,7 @@ import { Pagination } from "@/components/common/Pagination";
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { RequireRole } from "@/components/dashboard/RequireRole";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { BookingListSkeleton } from "@/components/common/Skeletons";
 import { useOwnerBookings, useOwnerChangeStatus } from "@/hooks/useBookings";
 import { ApiError } from "@/lib/api";
 import type { Booking, BookingStatus } from "@/types";
@@ -85,7 +85,7 @@ function BookingRequests() {
           setPage(1);
         }}
       />
-      {isLoading && <Skeleton className="h-40 w-full" />}
+      {isLoading && <BookingListSkeleton />}
       {isError && <ErrorState error={error} onRetry={() => refetch()} />}
       {data && data.data.length === 0 && <EmptyState title="Nothing here" description="No bookings with this status yet." />}
       {data && data.data.length > 0 && (
