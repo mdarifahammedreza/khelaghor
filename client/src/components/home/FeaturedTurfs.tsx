@@ -28,8 +28,8 @@ export function FeaturedTurfs() {
       {data && data.data.length === 0 && <EmptyState title="No turfs yet" description="Check back soon." />}
       {data && data.data.length > 0 && (
         <Stagger className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {data.data.map((turf) => (
-            <StaggerItem key={turf.id}>
+          {data.data.map((turf, index) => (
+            <StaggerItem key={turf.id} index={index % 3}>
               <TurfCard turf={turf} />
             </StaggerItem>
           ))}
