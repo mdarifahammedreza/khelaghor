@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/providers/AuthProvider";
+import { MotionProvider } from "@/providers/MotionProvider";
 import { QueryProvider } from "@/providers/QueryProvider";
 
 import "./globals.css";
@@ -35,10 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? ""}>
           <QueryProvider>
             <AuthProvider>
-              <Navbar />
-              <main className="flex-1">{children}</main>
-              <Footer />
-              <Toaster richColors position="top-center" />
+              <MotionProvider>
+                <Navbar />
+                <main className="flex-1">{children}</main>
+                <Footer />
+                <Toaster richColors position="top-center" />
+              </MotionProvider>
             </AuthProvider>
           </QueryProvider>
         </GoogleOAuthProvider>
