@@ -1,6 +1,8 @@
 import { Router } from 'express';
 
 import { authRouter } from './modules/auth/auth.routes';
+import { ownerRouter } from './modules/owner/owner.routes';
+import { turfsRouter } from './modules/turfs/turfs.routes';
 
 // Every module router is mounted here under /api.
 export const apiRouter = Router();
@@ -10,3 +12,5 @@ apiRouter.get('/health', (_req, res) => {
 });
 
 apiRouter.use('/auth', authRouter);
+apiRouter.use('/turfs', turfsRouter);
+apiRouter.use('/owner', ownerRouter);
