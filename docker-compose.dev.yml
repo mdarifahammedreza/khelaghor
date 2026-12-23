@@ -1,0 +1,77 @@
+# Development stack with live reload. No .env needed: everything below is a safe local default.
+#   docker compose -f docker-compose.dev.yml up --build
+# Web: http://localhost:3000   API: http://localhost:5000   Postgres: localhost:5435
+#
+# Bind mounts: ./server and ./client on your machine are mounted into the containers, so saving a
+# file restarts the API (tsx watch) or hot-reloads the page (next dev) right away, no rebuild.
+# After changing package.json, rebuild and get fresh node_modules volumes:
+#   docker compose -f docker-compose.dev.yml up --build -V
+name: khelaghor-dev
+
+x-database: &database
+  DATABASE_URL: postgresql://khelaghor:khelaghor@db:5432/khelaghor
+  DIRECT_URL: postgresql://khelaghor:khelaghor@db:5432/khelaghor
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: khelaghor
+      POSTGRES_PASSWORD: khelaghor
+      POSTGRES_DB: khelaghor
+    # Only on 127.0.0.1, so you can open it with Prisma Studio or psql from this machine.
+    ports:
+      - "127.0.0.1:${DEV_DB_PORT:-5435}:5432"
+    volumes:
+      - dev_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U khelaghor -d khelaghor"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./server
+      target: dev
+    # Migrate, seed if the database is empty, then start tsx watch.
+    command: sh -c "npx prisma migrate deploy && npx tsx prisma/seed-if-empty.ts && npm run dev"
+    environment:
+      <<: *database
+      NODE_ENV: development
+      PORT: 5000
+      JWT_SECRET: dev-only-jwt-secret-not-for-production-0123456789
+      JWT_EXPIRES_IN: 7d
+      CLIENT_URL: http://localhost:${WEB_PORT:-3000}
+      SERVER_URL: http://localhost:${API_PORT:-5000}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-google-login-not-configured}
+      SSLC_STORE_ID: ${SSLC_STORE_ID:-dev-store-not-configured}
+      SSLC_STORE_PASS: ${SSLC_STORE_PASS:-dev-store-not-configured}
+      SSLC_IS_LIVE: "false"
+    ports:
+      - "${API_PORT:-5000}:5000"
+    volumes:
+      - ./server:/app # bind mount: your source code, live
+      - /app/node_modules # keep the container's own node_modules (Linux builds of bcrypt and Prisma)
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./client
+      target: dev
+    environment:
+      API_URL: http://api:5000
+      NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    volumes:
+      - ./client:/app # bind mount: your source code, live
+      - /app/node_modules # the container's own packages
+      - /app/.next # build cache stays inside the container
+    depends_on:
+      - api
+
+volumes:
+  dev_db_data:
