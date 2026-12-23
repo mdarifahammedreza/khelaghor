@@ -6,7 +6,7 @@ import { WebPattern } from "@/components/common/WebPattern";
 export function Footer() {
   return (
     <footer className="relative isolate mt-auto overflow-hidden bg-deep text-deep-foreground">
-      <WebPattern className="opacity-50" />
+      <WebPattern color="oklch(0.62 0.22 25)" className="opacity-60" />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
         <div>
           <p className="flex items-center gap-2 font-heading text-lg font-extrabold">
