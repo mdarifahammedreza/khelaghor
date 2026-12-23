@@ -44,9 +44,9 @@ export function RegisterForm() {
   };
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md border-white/70 bg-white/70 shadow-xl shadow-primary/10 backdrop-blur-md dark:border-white/10 dark:bg-white/5">
       <CardHeader>
-        <CardTitle className="text-2xl">Create account</CardTitle>
+        <CardTitle className="text-2xl font-extrabold">Create account</CardTitle>
         <CardDescription>Book turfs as a player, or list your own turf as an owner.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

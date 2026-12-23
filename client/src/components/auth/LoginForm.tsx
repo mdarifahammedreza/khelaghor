@@ -45,9 +45,9 @@ export function LoginForm() {
   };
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-full max-w-md border-white/70 bg-white/70 shadow-xl shadow-primary/10 backdrop-blur-md dark:border-white/10 dark:bg-white/5">
       <CardHeader>
-        <CardTitle className="text-2xl">Login</CardTitle>
+        <CardTitle className="text-2xl font-extrabold">Login</CardTitle>
         <CardDescription>Login to book turfs and manage your bookings.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
