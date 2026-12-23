@@ -89,6 +89,10 @@ function Payments() {
                     <TableCell>{formatPrice(payment.amount)}</TableCell>
                     <TableCell>
                       <PaymentStatusBadge status={payment.status} />
+                      {/* Money taken but the booking could not be confirmed: admin should refund or check. */}
+                      {payment.reviewNote && (
+                        <p className="mt-1 max-w-48 text-xs text-destructive">Needs review: {payment.reviewNote}</p>
+                      )}
                     </TableCell>
                     <TableCell className="hidden md:table-cell">
                       <BookingStatusBadge status={payment.booking.status} />
