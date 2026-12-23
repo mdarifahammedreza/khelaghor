@@ -1,17 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPinIcon } from "lucide-react";
+import { ArrowRightIcon, ClockIcon, MapPinIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatPrice, SPORT_LABELS } from "@/lib/format";
+import { formatHour, formatPrice, SPORT_LABELS } from "@/lib/format";
 import type { Turf } from "@/types";
 
 export function TurfCard({ turf }: { turf: Turf }) {
   return (
-    <Card className="group overflow-hidden pt-0 transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transform-none">
+    <Card className="group overflow-hidden pt-0 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 motion-reduce:transform-none">
       <div className="relative aspect-video bg-muted">
         {turf.images[0] && (
           <Image
@@ -22,21 +22,30 @@ export function TurfCard({ turf }: { turf: Turf }) {
             className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
           />
         )}
-        <Badge className="absolute top-3 left-3">{SPORT_LABELS[turf.sport]}</Badge>
+        {/* Dark fade at the bottom so the price on the photo is always readable. */}
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
+        <Badge className="absolute top-3 left-3 bg-lime text-lime-foreground">{SPORT_LABELS[turf.sport]}</Badge>
+        <p className="absolute bottom-3 left-3 text-white">
+          <span className="font-heading text-xl font-extrabold">{formatPrice(turf.pricePerHour)}</span>
+          <span className="text-sm text-white/80"> / hour</span>
+        </p>
       </div>
-      <CardContent className="space-y-1">
-        <h3 className="text-lg font-semibold">{turf.name}</h3>
-        <p className="flex items-center gap-1 text-sm text-muted-foreground">
-          <MapPinIcon className="size-4" /> {turf.area}
-        </p>
+      <CardContent className="space-y-2">
+        <h3 className="text-lg font-bold">{turf.name}</h3>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
+          <span className="flex items-center gap-1">
+            <MapPinIcon className="size-4 text-primary" /> {turf.area}
+          </span>
+          <span className="flex items-center gap-1">
+            <ClockIcon className="size-4 text-primary" /> {formatHour(turf.openHour)} - {formatHour(turf.closeHour)}
+          </span>
+        </div>
       </CardContent>
-      <CardFooter className="justify-between">
-        <p>
-          <span className="text-lg font-bold">{formatPrice(turf.pricePerHour)}</span>
-          <span className="text-sm text-muted-foreground"> / hour</span>
-        </p>
-        <Button asChild>
-          <Link href={`/turfs/${turf.id}`}>View</Link>
+      <CardFooter>
+        <Button className="w-full" asChild>
+          <Link href={`/turfs/${turf.id}`}>
+            View slots <ArrowRightIcon className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
+          </Link>
         </Button>
       </CardFooter>
     </Card>
