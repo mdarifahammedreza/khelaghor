@@ -14,7 +14,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { BrokenGlass } from "@/components/common/BrokenGlass";import { SectionTitle } from "./SectionTitle";
+import { BrokenGlass } from "@/components/common/BrokenGlass";
+import { GlowBlobs } from "@/components/common/GlowBlobs";import { SectionTitle } from "./SectionTitle";
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?w=800&q=70`;
 
@@ -68,12 +69,13 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="bg-primary/5">
+    <section className="relative isolate overflow-hidden bg-primary/5">
+      <GlowBlobs />
       <div className="mx-auto max-w-6xl space-y-10 px-4 py-16 sm:py-20">
         <SectionTitle eyebrow="Three steps" title="How it works" />
         <div className="grid gap-6 md:grid-cols-3">
           {STEPS.map((step, index) => (
-            <Card key={step.title} className="relative overflow-hidden border-primary/10">
+            <Card key={step.title} className="relative overflow-hidden border-white/70 bg-white/55 shadow-lg shadow-primary/5 backdrop-blur-md">
               <CardContent className="space-y-3">
                 {/* Big faded step number in the corner, only for looks. */}
                 <span aria-hidden className="absolute -top-2 right-3 font-heading text-7xl font-extrabold text-primary/10">
@@ -120,12 +122,13 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section className="bg-primary/5">
+    <section className="relative isolate overflow-hidden bg-primary/5">
+      <GlowBlobs />
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:py-20">
         <SectionTitle eyebrow="Feedback" title="What players say" description="Sample feedback for this demo project." />
         <div className="grid gap-4 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
-            <Card key={item.name} className="border-primary/10">
+            <Card key={item.name} className="border-white/70 bg-white/55 shadow-lg shadow-primary/5 backdrop-blur-md">
               <CardContent className="space-y-4">
                 <QuoteIcon className="size-8 text-primary/30" />
                 <p className="leading-relaxed">{item.text}</p>
