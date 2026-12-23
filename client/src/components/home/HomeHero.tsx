@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { SearchIcon } from "lucide-react";
 
-import { FadeIn } from "@/components/motion/FadeIn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -18,19 +17,19 @@ export function HomeHero() {
       />
       <div className="absolute inset-0 -z-10 bg-black/60" />
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-24 text-white sm:py-32">
-        <FadeIn>
+        <div className="animate-fade-up motion-reduce:animate-none">
           <h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
             Book your turf in Dhaka in under a minute
           </h1>
-        </FadeIn>
-        <FadeIn delay={0.1}>
+        </div>
+        <div className="animate-fade-up [animation-delay:100ms] motion-reduce:animate-none">
           <p className="max-w-xl text-lg text-white/80">
             Find football, cricket and badminton turfs near you, pick a free
             slot and pay online. No phone calls, no double booking.
           </p>
-        </FadeIn>
+        </div>
         {/* A plain GET form: submitting goes to /turfs?search=... and works even before JavaScript loads. */}
-        <FadeIn delay={0.2} className="w-full max-w-xl">
+        <div className="w-full max-w-xl animate-fade-up [animation-delay:200ms] motion-reduce:animate-none">
           <form
             action="/turfs"
             className="flex w-full gap-2 rounded-lg bg-white p-2 shadow-lg"
@@ -46,7 +45,7 @@ export function HomeHero() {
             </div>
             <Button type="submit">Search</Button>
           </form>
-        </FadeIn>
+        </div>
       </div>
     </section>
   );

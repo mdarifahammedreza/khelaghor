@@ -7,6 +7,8 @@
 @theme inline {
   /* Skeleton shimmer: a light band sliding across the grey block. */
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  /* Page and hero entrance. Plain CSS, so it plays on first paint, before any JavaScript loads. */
+  --animate-fade-up: fade-up 0.35s ease-out both;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
@@ -136,5 +138,12 @@
   }
   100% {
     transform: translateX(100%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }

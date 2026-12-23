@@ -9,26 +9,26 @@ export default function HomePage() {
     <>
       <HomeHero />
       {/* Each section fades in the first time it scrolls into view. */}
-      <FadeIn onScroll>
+      <FadeIn>
         <SportsCategories />
       </FadeIn>
-      <FadeIn onScroll>
+      <FadeIn>
         <StatsStrip />
       </FadeIn>
       <FeaturedTurfs />
-      <FadeIn onScroll>
+      <FadeIn>
         <HowItWorks />
       </FadeIn>
-      <FadeIn onScroll>
+      <FadeIn>
         <PopularAreas />
       </FadeIn>
-      <FadeIn onScroll>
+      <FadeIn>
         <Testimonials />
       </FadeIn>
-      <FadeIn onScroll>
+      <FadeIn>
         <Faq />
       </FadeIn>
-      <FadeIn onScroll>
+      <FadeIn>
         <OwnerCta />
       </FadeIn>
     </>
