@@ -53,8 +53,6 @@ export function BrokenGlass({ className }: { className?: string }) {
           strokeLinejoin="round"
         />
       ))}
-      {/* Bright spot where the "stone" hit. */}
-      <circle cx={IMPACT.x} cy={IMPACT.y} r={6} fill="white" fillOpacity={0.5} />
     </svg>
   );
 }
