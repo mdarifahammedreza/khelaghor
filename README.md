@@ -20,3 +20,36 @@ This repository holds both apps:
 - [`docs/architecture.md`](docs/architecture.md): schema, routes and status rules in one place.
 
 GitHub Actions (`.github/workflows/ci.yml`) builds and tests the server and lints and builds the client on every push.
+
+## Run with Docker
+
+Both setups start Postgres, run the migrations and **seed the demo data automatically the first time**
+(`server/prisma/seed-if-empty.ts` skips the seed when users already exist, so a restart never wipes your data).
+
+### Development (live reload)
+
+No `.env` needed; `docker-compose.dev.yml` has safe local defaults.
+
+```bash
+docker compose -f docker-compose.dev.yml up --build
+```
+
+- Web http://localhost:3000, API http://localhost:5000, Postgres `localhost:5435` (user/password/db: `khelaghor`).
+- `./server` and `./client` are **bind mounted** into the containers: save a file and `tsx watch` restarts the API,
+  `next dev` hot-reloads the page. No rebuild needed.
+- Each container keeps its own `node_modules` (an anonymous volume), because bcrypt and Prisma need Linux builds.
+  After changing `package.json`, rebuild with fresh volumes: `docker compose -f docker-compose.dev.yml up --build -V`.
+- New migration: `docker compose -f docker-compose.dev.yml exec api npx prisma migrate dev --name <name>`.
+
+### Production-like
+
+```bash
+cp .env.example .env   # fill in POSTGRES_PASSWORD, JWT_SECRET, SSLC_STORE_ID, SSLC_STORE_PASS, GOOGLE_CLIENT_ID
+docker compose up --build -d
+```
+
+- `migrate` runs once (`prisma migrate deploy` + seed if empty) and exits; `api` starts only after it succeeds.
+- `api` and `web` run the small `prod` Dockerfile targets: compiled JavaScript, production packages only,
+  Next.js `standalone` output, non-root `node` user.
+- Busy ports? Set `WEB_PORT` / `API_PORT` in `.env`.
+- Stop: `docker compose down` (add `-v` to also delete the database volume).
