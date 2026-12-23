@@ -12,7 +12,8 @@ export function HomeHero() {
     <section className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_75%_35%,oklch(0.24_0.07_262),oklch(0.1_0.03_262)_70%)]">
       {/* Night scene made only from code: red web lines, a blue electric bolt and two soft glows. */}
       <WebPattern color="oklch(0.62 0.22 25)" />
-      <Lightning />
+      {/* On narrow phones the bolt sits behind the text, so it is dimmed there. */}
+      <Lightning className="opacity-35 sm:opacity-100" />
       <div className="absolute top-1/2 left-0 -z-10 size-96 -translate-y-1/2 rounded-full bg-pop/15 blur-3xl" />
       <div className="absolute top-1/3 right-10 -z-10 size-80 rounded-full bg-volt/20 blur-3xl" />
 
