@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { MailIcon, MapPinIcon, VolleyballIcon } from "lucide-react";
 
+import { BrokenGlass } from "@/components/common/BrokenGlass";
+
 export function Footer() {
   return (
-    <footer className="mt-auto bg-pitch text-pitch-foreground">
+    <footer className="relative isolate mt-auto overflow-hidden bg-pitch text-pitch-foreground">
+      <BrokenGlass className="opacity-50" />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
         <div>
           <p className="flex items-center gap-2 font-heading text-lg font-extrabold">
