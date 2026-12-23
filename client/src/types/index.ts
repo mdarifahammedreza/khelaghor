@@ -55,3 +55,12 @@ export type Booking = {
   player: { id: string; name: string; email: string };
   payment: { id: string; tranId: string; status: PaymentStatus; amount: number; paidAt: string | null } | null;
 };
+
+export type Stats = {
+  role: Role;
+  cards: { label: string; value: number; format: "number" | "currency" }[];
+  seriesLabel: string;
+  series: { date: string; value: number }[];
+  breakdownLabel: string;
+  breakdown: { name: string; value: number }[];
+};
