@@ -9,8 +9,8 @@ import { Pagination } from "@/components/common/Pagination";
 import { PageHeader } from "@/components/dashboard/PageHeader";
 import { RequireRole } from "@/components/dashboard/RequireRole";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableSkeleton } from "@/components/common/Skeletons";
 import { useAdminPayments } from "@/hooks/useAdmin";
 import { formatDate, formatPrice, slotLabel } from "@/lib/format";
 import type { PaymentStatus } from "@/types";
@@ -52,7 +52,7 @@ function Payments() {
           ))}
         </SelectContent>
       </Select>
-      {isLoading && <Skeleton className="h-64 w-full" />}
+      {isLoading && <TableSkeleton columns={4} />}
       {isError && <ErrorState error={error} onRetry={() => refetch()} />}
       {data && data.data.length === 0 && <EmptyState title="No payments found" />}
       {data && data.data.length > 0 && (

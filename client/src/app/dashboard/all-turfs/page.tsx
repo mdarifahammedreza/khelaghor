@@ -13,8 +13,8 @@ import { PageHeader } from "@/components/dashboard/PageHeader";
 import { RequireRole } from "@/components/dashboard/RequireRole";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableSkeleton } from "@/components/common/Skeletons";
 import { useAdminTurfs, useSetTurfActive, type AdminTurf } from "@/hooks/useAdmin";
 import { useDeleteTurf } from "@/hooks/useTurfs";
 import { ApiError } from "@/lib/api";
@@ -91,7 +91,7 @@ function AllTurfs() {
     <div className="space-y-6">
       <PageHeader title="All turfs" description="Every turf on the site, including hidden ones." />
       <SearchInput placeholder="Search name or area" onSearch={handleSearch} />
-      {isLoading && <Skeleton className="h-64 w-full" />}
+      {isLoading && <TableSkeleton columns={3} />}
       {isError && <ErrorState error={error} onRetry={() => refetch()} />}
       {data && data.data.length === 0 && <EmptyState title="No turfs found" />}
       {data && data.data.length > 0 && (

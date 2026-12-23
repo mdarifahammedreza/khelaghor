@@ -11,8 +11,8 @@ import { PageHeader } from "@/components/dashboard/PageHeader";
 import { RequireRole } from "@/components/dashboard/RequireRole";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableSkeleton } from "@/components/common/Skeletons";
 import { useDeleteTurf, useOwnerTurfs, useUpdateTurf } from "@/hooks/useTurfs";
 import { ApiError } from "@/lib/api";
 import { formatHour, formatPrice, SPORT_LABELS } from "@/lib/format";
@@ -103,7 +103,7 @@ function MyTurfs() {
           </Button>
         }
       />
-      {isLoading && <Skeleton className="h-64 w-full" />}
+      {isLoading && <TableSkeleton columns={3} />}
       {isError && <ErrorState error={error} onRetry={() => refetch()} />}
       {data && data.data.length === 0 && (
         <EmptyState

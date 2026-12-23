@@ -13,8 +13,8 @@ import { RequireRole } from "@/components/dashboard/RequireRole";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { TableSkeleton } from "@/components/common/Skeletons";
 import { useChangeRole, useSetBlocked, useAdminUsers } from "@/hooks/useAdmin";
 import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
@@ -134,7 +134,7 @@ function UsersTable() {
           </SelectContent>
         </Select>
       </div>
-      {isLoading && <Skeleton className="h-64 w-full" />}
+      {isLoading && <TableSkeleton columns={3} />}
       {isError && <ErrorState error={error} onRetry={() => refetch()} />}
       {data && data.data.length === 0 && <EmptyState title="No users found" description="Try another search." />}
       {data && data.data.length > 0 && (
