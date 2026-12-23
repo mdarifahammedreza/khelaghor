@@ -1,0 +1,147 @@
+"use client";
+
+import Link from "next/link";
+import { EyeIcon, EyeOffIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { toast } from "sonner";
+
+import { ConfirmDialog } from "@/components/common/ConfirmDialog";
+import { EmptyState } from "@/components/common/EmptyState";
+import { ErrorState } from "@/components/common/ErrorState";
+import { PageHeader } from "@/components/dashboard/PageHeader";
+import { RequireRole } from "@/components/dashboard/RequireRole";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useDeleteTurf, useOwnerTurfs, useUpdateTurf } from "@/hooks/useTurfs";
+import { ApiError } from "@/lib/api";
+import { formatHour, formatPrice, SPORT_LABELS } from "@/lib/format";
+import type { Turf } from "@/types";
+
+function TurfRow({ turf }: { turf: Turf }) {
+  const updateTurf = useUpdateTurf(turf.id);
+  const deleteTurf = useDeleteTurf();
+
+  const toggleActive = () => {
+    updateTurf.mutate(
+      { isActive: !turf.isActive },
+      {
+        onSuccess: () => toast.success(turf.isActive ? "Turf hidden from players" : "Turf is visible again"),
+        onError: (error) => toast.error(error instanceof ApiError ? error.message : "Update failed"),
+      },
+    );
+  };
+
+  const remove = () => {
+    deleteTurf.mutate(turf.id, {
+      onSuccess: () => toast.success("Turf deleted"),
+      onError: (error) => toast.error(error instanceof ApiError ? error.message : "Delete failed"),
+    });
+  };
+
+  return (
+    <TableRow>
+      <TableCell>
+        <Link href={`/turfs/${turf.id}`} className="font-medium hover:underline">
+          {turf.name}
+        </Link>
+        <p className="text-xs text-muted-foreground">{turf.area}</p>
+      </TableCell>
+      <TableCell>{SPORT_LABELS[turf.sport]}</TableCell>
+      <TableCell>{formatPrice(turf.pricePerHour)}</TableCell>
+      <TableCell className="whitespace-nowrap">
+        {formatHour(turf.openHour)} - {formatHour(turf.closeHour)}
+      </TableCell>
+      <TableCell>{turf._count?.bookings ?? 0}</TableCell>
+      <TableCell>
+        {turf.isActive ? <Badge>Visible</Badge> : <Badge variant="secondary">Hidden</Badge>}
+      </TableCell>
+      <TableCell>
+        <div className="flex justify-end gap-1">
+          <Button variant="ghost" size="icon" aria-label={turf.isActive ? "Hide turf" : "Show turf"} onClick={toggleActive} disabled={updateTurf.isPending}>
+            {turf.isActive ? <EyeOffIcon /> : <EyeIcon />}
+          </Button>
+          <Button variant="ghost" size="icon" aria-label="Edit turf" asChild>
+            <Link href={`/dashboard/turfs/${turf.id}/edit`}>
+              <PencilIcon />
+            </Link>
+          </Button>
+          <ConfirmDialog
+            trigger={
+              <Button variant="ghost" size="icon" aria-label="Delete turf" disabled={deleteTurf.isPending}>
+                <Trash2Icon className="text-destructive" />
+              </Button>
+            }
+            title={`Delete ${turf.name}?`}
+            description="This cannot be undone. Turfs with upcoming bookings can't be deleted; hide them instead."
+            confirmLabel="Delete turf"
+            onConfirm={remove}
+          />
+        </div>
+      </TableCell>
+    </TableRow>
+  );
+}
+
+function MyTurfs() {
+  const { data, isLoading, isError, error, refetch } = useOwnerTurfs();
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        title="My turfs"
+        description="Add, edit, hide or delete your turfs."
+        action={
+          <Button asChild>
+            <Link href="/dashboard/turfs/new">
+              <PlusIcon /> Add turf
+            </Link>
+          </Button>
+        }
+      />
+      {isLoading && <Skeleton className="h-64 w-full" />}
+      {isError && <ErrorState error={error} onRetry={() => refetch()} />}
+      {data && data.data.length === 0 && (
+        <EmptyState
+          title="You have no turfs yet"
+          description="Add your first turf so players can book it."
+          action={
+            <Button asChild>
+              <Link href="/dashboard/turfs/new">Add turf</Link>
+            </Button>
+          }
+        />
+      )}
+      {data && data.data.length > 0 && (
+        <div className="overflow-x-auto rounded-lg border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Turf</TableHead>
+                <TableHead>Sport</TableHead>
+                <TableHead>Price</TableHead>
+                <TableHead>Hours</TableHead>
+                <TableHead>Bookings</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {data.data.map((turf) => (
+                <TurfRow key={turf.id} turf={turf} />
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function OwnerTurfsPage() {
+  return (
+    <RequireRole roles={["OWNER"]}>
+      <MyTurfs />
+    </RequireRole>
+  );
+}
