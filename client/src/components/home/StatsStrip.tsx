@@ -3,6 +3,7 @@
 import { ClockIcon, MapPinIcon, TrophyIcon, VolleyballIcon } from "lucide-react";
 
 import { WebPattern } from "@/components/common/WebPattern";
+import { CountUp } from "@/components/motion/CountUp";
 import { useAreas, useTurfs } from "@/hooks/useTurfs";
 
 // Real numbers from the API, not made-up marketing numbers.
@@ -27,7 +28,9 @@ export function StatsStrip() {
               <stat.icon className="size-5" />
             </span>
             <div className="min-w-0">
-              <p className="font-heading text-2xl font-extrabold text-pop sm:text-3xl">{stat.value}</p>
+              <p className="font-heading text-2xl font-extrabold text-pop sm:text-3xl">
+                <CountUp value={stat.value} />
+              </p>
               <p className="text-xs text-deep-foreground/70 sm:text-sm">{stat.label}</p>
             </div>
           </div>
