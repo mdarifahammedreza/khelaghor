@@ -17,6 +17,8 @@ export function AuthShell({ title, children }: { title: string; children: ReactN
           <Lightning />
         </div>
         <div className="absolute -bottom-20 -left-20 -z-10 size-72 rounded-full bg-pop/20 blur-3xl" />
+        {/* Dark fade at the bottom so the title and perks stay readable over the lightning. */}
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
 
         <div className="flex h-full flex-col justify-end gap-4">
           <h1 className="text-4xl sm:text-5xl">{title}</h1>
