@@ -17,7 +17,11 @@ type Actor = { id: string; role: Role };
 const bookingInclude = {
   turf: { select: { id: true, name: true, area: true, ownerId: true, images: true } },
   player: { select: { id: true, name: true, email: true } },
-  payment: { select: { id: true, tranId: true, status: true, amount: true, paidAt: true } },
+  // Newest attempt first, so payments[0] is the one to show.
+  payments: {
+    select: { id: true, tranId: true, status: true, amount: true, paidAt: true },
+    orderBy: { createdAt: 'desc' },
+  },
 } satisfies Prisma.BookingInclude;
 
 export const createBooking = async (playerId: string, input: CreateBookingInput) => {
@@ -128,5 +132,8 @@ export const deleteMyBooking = async (bookingId: string, playerId: string) => {
   if (booking.status !== 'PENDING' && booking.status !== 'CANCELLED') {
     throw new HttpError(409, 'Only pending or cancelled bookings can be deleted');
   }
+  // A cancelled booking may still have a successful payment (to be refunded); keep that record.
+  const paid = await prisma.payment.count({ where: { bookingId, status: 'VALID' } });
+  if (paid > 0) throw new HttpError(409, 'Bookings with a successful payment are kept for records');
   await prisma.booking.delete({ where: { id: bookingId } });
 };

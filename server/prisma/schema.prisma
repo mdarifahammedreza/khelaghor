@@ -84,7 +84,8 @@ model Booking {
   amount    Int
   status    BookingStatus @default(PENDING)
   holdUntil DateTime // a PENDING booking holds the slot until this time
-  payment   Payment?
+  // One booking can have several payment attempts (a failed card, then a retry).
+  payments  Payment[]
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
 
@@ -93,15 +94,24 @@ model Booking {
 }
 
 model Payment {
-  id        String        @id @default(cuid())
-  booking   Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  bookingId String        @unique
-  tranId    String        @unique
-  valId     String?
-  amount    Int
-  status    PaymentStatus @default(INITIATED)
-  raw       Json?
-  paidAt    DateTime?
-  createdAt DateTime      @default(now())
-  updatedAt DateTime      @updatedAt
+  id         String        @id @default(cuid())
+  booking    Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId  String
+  // tran_id we send to SSLCommerz. A new one for every attempt.
+  tranId     String        @unique
+  valId      String?
+  sessionKey String?
+  // Needed later for a refund.
+  bankTranId String?
+  amount     Int
+  status     PaymentStatus @default(INITIATED)
+  // Set when money was taken but the booking could not be marked PAID (e.g. the hold had expired),
+  // so an admin can check it and refund.
+  reviewNote String?
+  raw        Json?
+  paidAt     DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  @@index([bookingId])
 }

@@ -75,7 +75,10 @@ export const listAllBookings = async (query: ListAdminBookingsQuery) => {
       include: {
         turf: { select: { id: true, name: true, area: true, ownerId: true, images: true } },
         player: { select: { id: true, name: true, email: true } },
-        payment: { select: { id: true, tranId: true, status: true, amount: true, paidAt: true } },
+        payments: {
+          select: { id: true, tranId: true, status: true, amount: true, paidAt: true },
+          orderBy: { createdAt: 'desc' },
+        },
       },
       orderBy: [{ date: 'desc' }, { startHour: 'desc' }],
       skip,
@@ -100,6 +103,7 @@ export const listPayments = async (query: ListPaymentsQuery) => {
         amount: true,
         status: true,
         paidAt: true,
+        reviewNote: true,
         createdAt: true,
         booking: {
           select: {

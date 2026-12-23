@@ -121,7 +121,7 @@ async function main() {
         amount: turf.pricePerHour,
         status: seed.status,
         holdUntil,
-        payment: seed.payment
+        payments: seed.payment
           ? {
               create: {
                 tranId: `KGSEED${String(index).padStart(4, '0')}`,
