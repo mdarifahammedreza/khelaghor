@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { SearchIcon } from "lucide-react";
 
+import { FadeIn } from "@/components/motion/FadeIn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -17,26 +18,35 @@ export function HomeHero() {
       />
       <div className="absolute inset-0 -z-10 bg-black/60" />
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-24 text-white sm:py-32">
-        <h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
-          Book your turf in Dhaka in under a minute
-        </h1>
-        <p className="max-w-xl text-lg text-white/80">
-          Find football, cricket and badminton turfs near you, pick a free slot and pay online. No phone calls, no
-          double booking.
-        </p>
+        <FadeIn>
+          <h1 className="max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
+            Book your turf in Dhaka in under a minute
+          </h1>
+        </FadeIn>
+        <FadeIn delay={0.1}>
+          <p className="max-w-xl text-lg text-white/80">
+            Find football, cricket and badminton turfs near you, pick a free
+            slot and pay online. No phone calls, no double booking.
+          </p>
+        </FadeIn>
         {/* A plain GET form: submitting goes to /turfs?search=... and works even before JavaScript loads. */}
-        <form action="/turfs" className="flex w-full max-w-xl gap-2 rounded-lg bg-white p-2">
-          <div className="relative flex-1">
-            <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              name="search"
-              aria-label="Search turfs"
-              placeholder="Try Mirpur, Dhanmondi or a turf name"
-              className="border-0 pl-9 text-foreground shadow-none focus-visible:ring-0"
-            />
-          </div>
-          <Button type="submit">Search</Button>
-        </form>
+        <FadeIn delay={0.2} className="w-full max-w-xl">
+          <form
+            action="/turfs"
+            className="flex w-full gap-2 rounded-lg bg-white p-2 shadow-lg"
+          >
+            <div className="relative flex-1">
+              <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                name="search"
+                aria-label="Search turfs"
+                placeholder="Try Mirpur, Dhanmondi or a turf name"
+                className="border-0 pl-9 text-foreground shadow-none focus-visible:ring-0"
+              />
+            </div>
+            <Button type="submit">Search</Button>
+          </form>
+        </FadeIn>
       </div>
     </section>
   );
