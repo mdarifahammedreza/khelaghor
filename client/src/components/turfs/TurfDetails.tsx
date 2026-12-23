@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ClockIcon, MapPinIcon } from "lucide-react";
+import { ClockIcon, MapIcon, MapPinIcon } from "lucide-react";
 
 import { ErrorState } from "@/components/common/ErrorState";
 import { SlotPicker } from "@/components/bookings/SlotPicker";
@@ -41,24 +41,37 @@ export function TurfDetails({ id }: { id: string }) {
   return (
     <div className="grid gap-8 lg:grid-cols-5">
       <div className="space-y-6 lg:col-span-3">
-        <TurfGallery images={turf.images} name={turf.name} />
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge>{SPORT_LABELS[turf.sport]}</Badge>
-            {!turf.isActive && <Badge variant="destructive">Hidden</Badge>}
-          </div>
-          <h1 className="text-3xl font-bold">{turf.name}</h1>
-          <p className="flex items-center gap-1 text-muted-foreground">
-            <MapPinIcon className="size-4" /> {turf.address} ·{" "}
-            <a href={mapUrl} target="_blank" rel="noreferrer" className="text-primary hover:underline">
-              Open in Google Maps
-            </a>
-          </p>
-          <p className="flex items-center gap-1 text-muted-foreground">
-            <ClockIcon className="size-4" /> Open {formatHour(turf.openHour)} - {formatHour(turf.closeHour)}
-          </p>
-          <p className="leading-relaxed">{turf.description}</p>
+        <TurfGallery
+          images={turf.images}
+          name={turf.name}
+          overlay={
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className="bg-pop text-pop-foreground">{SPORT_LABELS[turf.sport]}</Badge>
+                {!turf.isActive && <Badge variant="destructive">Hidden</Badge>}
+              </div>
+              <h1 className="text-3xl sm:text-5xl">{turf.name}</h1>
+            </div>
+          }
+        />
+        {/* Quick facts as chips, then the description. */}
+        <div className="flex flex-wrap gap-2 text-sm">
+          <span className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5">
+            <MapPinIcon className="size-4 text-primary" /> {turf.address}
+          </span>
+          <span className="flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5">
+            <ClockIcon className="size-4 text-primary" /> {formatHour(turf.openHour)} - {formatHour(turf.closeHour)}
+          </span>
+          <a
+            href={mapUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 font-medium text-primary hover:bg-primary/15"
+          >
+            <MapIcon className="size-4" /> Open in Google Maps
+          </a>
         </div>
+        <p className="leading-relaxed text-muted-foreground">{turf.description}</p>
       </div>
 
       <Card className="h-fit lg:sticky lg:top-20 lg:col-span-2">
