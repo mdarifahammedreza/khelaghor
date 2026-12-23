@@ -10,7 +10,7 @@ import type { Booking } from "@/types";
 // One booking as a card. Cards work on every screen size, so no separate mobile table is needed.
 export function BookingCard({ booking, showPlayer, actions }: { booking: Booking; showPlayer?: boolean; actions?: ReactNode }) {
   return (
-    <Card>
+    <Card className="transition-shadow duration-200 hover:shadow-md">
       <CardContent className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="space-y-1">
           <Link href={`/turfs/${booking.turf.id}`} className="font-semibold hover:underline">

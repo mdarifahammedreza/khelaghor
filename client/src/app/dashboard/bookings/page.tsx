@@ -5,6 +5,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 
 import { BookingCard } from "@/components/bookings/BookingCard";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { canPay, PayNowButton } from "@/components/bookings/PayNowButton";
 import { StatusTabs } from "@/components/bookings/StatusTabs";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
@@ -97,9 +98,13 @@ function MyBookings() {
       )}
       {data && data.data.length > 0 && (
         <div className="space-y-3">
-          {data.data.map((booking) => (
-            <BookingCard key={booking.id} booking={booking} actions={<PlayerActions booking={booking} />} />
-          ))}
+          <Stagger className="space-y-3">
+            {data.data.map((booking) => (
+              <StaggerItem key={booking.id}>
+                <BookingCard booking={booking} actions={<PlayerActions booking={booking} />} />
+              </StaggerItem>
+            ))}
+          </Stagger>
           <Pagination page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />
         </div>
       )}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { BookingCard } from "@/components/bookings/BookingCard";
+import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { StatusTabs } from "@/components/bookings/StatusTabs";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -77,9 +78,13 @@ function AllBookings() {
       {data && data.data.length === 0 && <EmptyState title="No bookings with this status" />}
       {data && data.data.length > 0 && (
         <div className="space-y-3">
-          {data.data.map((booking) => (
-            <BookingCard key={booking.id} booking={booking} showPlayer actions={<CancelAction booking={booking} />} />
-          ))}
+          <Stagger className="space-y-3">
+            {data.data.map((booking) => (
+              <StaggerItem key={booking.id}>
+                <BookingCard booking={booking} showPlayer actions={<CancelAction booking={booking} />} />
+              </StaggerItem>
+            ))}
+          </Stagger>
           <Pagination page={data.meta.page} totalPages={data.meta.totalPages} onPageChange={setPage} />
         </div>
       )}
