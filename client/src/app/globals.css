@@ -66,7 +66,8 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  /* Page background is a cool off-white, not pure white, so white cards stand out on it. */
+  --background: oklch(0.955 0.014 262);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -76,7 +77,7 @@
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
+  --muted: oklch(0.93 0.015 262);
   --muted-foreground: oklch(0.556 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
