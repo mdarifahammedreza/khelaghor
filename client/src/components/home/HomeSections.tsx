@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, CalendarCheckIcon, CreditCardIcon, MapPinIcon, SearchIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  CalendarCheckIcon,
+  ChevronDownIcon,
+  CreditCardIcon,
+  MapPinIcon,
+  QuoteIcon,
+  SearchIcon,
+  StoreIcon,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -87,11 +96,11 @@ const AREAS = ["Mirpur", "Dhanmondi", "Uttara", "Bashundhara", "Mohammadpur"];
 
 export function PopularAreas() {
   return (
-    <section className="mx-auto max-w-6xl space-y-6 px-4 py-16">
-      <h2 className="text-3xl font-bold">Popular areas</h2>
+    <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:py-20">
+      <SectionTitle eyebrow="Near you" title="Popular areas" />
       <div className="flex flex-wrap gap-3">
         {AREAS.map((area) => (
-          <Button key={area} variant="outline" asChild>
+          <Button key={area} variant="outline" size="lg" className="rounded-full hover:border-primary hover:bg-primary/5 hover:text-primary" asChild>
             <Link href={`/turfs?area=${area}`}>
               <MapPinIcon /> {area}
             </Link>
@@ -110,18 +119,22 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section className="bg-muted/40">
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-16">
-        <div>
-          <h2 className="text-3xl font-bold">What players say</h2>
-          <p className="text-sm text-muted-foreground">Sample feedback for this demo project.</p>
-        </div>
+    <section className="bg-primary/5">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:py-20">
+        <SectionTitle eyebrow="Feedback" title="What players say" description="Sample feedback for this demo project." />
         <div className="grid gap-4 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
-            <Card key={item.name}>
-              <CardContent className="space-y-3">
-                <p className="leading-relaxed">“{item.text}”</p>
-                <p className="text-sm font-medium text-muted-foreground">{item.name}</p>
+            <Card key={item.name} className="border-primary/10">
+              <CardContent className="space-y-4">
+                <QuoteIcon className="size-8 text-primary/30" />
+                <p className="leading-relaxed">{item.text}</p>
+                <div className="flex items-center gap-3">
+                  {/* First letter as a simple avatar, no stock photos of fake people. */}
+                  <span className="flex size-9 items-center justify-center rounded-full bg-pitch text-sm font-bold text-lime">
+                    {item.name[0]}
+                  </span>
+                  <p className="text-sm font-medium text-muted-foreground">{item.name}</p>
+                </div>
               </CardContent>
             </Card>
           ))}
@@ -143,12 +156,16 @@ const FAQS = [
 
 export function Faq() {
   return (
-    <section className="mx-auto max-w-3xl space-y-6 px-4 py-16">
-      <h2 className="text-3xl font-bold">Frequently asked questions</h2>
-      <div className="divide-y rounded-lg border">
+    <section className="mx-auto max-w-3xl space-y-8 px-4 py-16 sm:py-20">
+      <SectionTitle eyebrow="Questions" title="Frequently asked questions" />
+      <div className="space-y-3">
         {FAQS.map((item) => (
-          <details key={item.q} className="group p-4">
-            <summary className="cursor-pointer list-none font-medium marker:hidden">{item.q}</summary>
+          // <details> opens and closes without JavaScript; group-open rotates the arrow.
+          <details key={item.q} className="group rounded-xl border bg-card p-4 open:border-primary/40 open:bg-primary/5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium marker:hidden">
+              {item.q}
+              <ChevronDownIcon className="size-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+            </summary>
             <p className="mt-2 text-sm text-muted-foreground">{item.a}</p>
           </details>
         ))}
@@ -159,14 +176,22 @@ export function Faq() {
 
 export function OwnerCta() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-16">
-      <div className="flex flex-col items-start gap-4 rounded-2xl bg-foreground p-8 text-background sm:p-12 md:flex-row md:items-center md:justify-between">
-        <div className="space-y-2">
-          <h2 className="text-2xl font-bold sm:text-3xl">Own a turf?</h2>
-          <p className="text-background/70">List it on KhelaGhor, get paid online and manage every booking from one dashboard.</p>
+    <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
+      <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-linear-to-br from-primary to-pitch p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
+        <div className="absolute -right-16 -bottom-16 -z-10 size-64 rounded-full bg-lime/20 blur-3xl" />
+        <div className="flex items-start gap-4">
+          <span className="hidden size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-lime sm:flex">
+            <StoreIcon className="size-7" />
+          </span>
+          <div className="space-y-2">
+            <h2 className="text-2xl font-extrabold sm:text-3xl">Own a turf?</h2>
+            <p className="max-w-lg text-white/80">List it on KhelaGhor, get paid online and manage every booking from one dashboard.</p>
+          </div>
         </div>
-        <Button size="lg" asChild>
-          <Link href="/register">List your turf</Link>
+        <Button size="lg" className="bg-lime text-lime-foreground hover:bg-lime/90" asChild>
+          <Link href="/register">
+            List your turf <ArrowRightIcon />
+          </Link>
         </Button>
       </div>
     </section>
