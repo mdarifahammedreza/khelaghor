@@ -7,6 +7,7 @@ import { ErrorState } from "@/components/common/ErrorState";
 import { Stagger, StaggerItem } from "@/components/motion/Stagger";
 import { TurfCard, TurfGridSkeleton } from "@/components/turfs/TurfCard";
 import { Button } from "@/components/ui/button";
+import { SectionTitle } from "./SectionTitle";
 import { useTurfs } from "@/hooks/useTurfs";
 
 const FEATURED_PARAMS = { sort: "newest", limit: "6" };
@@ -15,13 +16,10 @@ export function FeaturedTurfs() {
   const { data, isLoading, isError, error, refetch } = useTurfs(FEATURED_PARAMS);
 
   return (
-    <section className="mx-auto max-w-6xl space-y-6 px-4 py-16">
+    <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:py-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-3xl font-bold">Newest turfs</h2>
-          <p className="text-muted-foreground">Fresh turfs added by owners across Dhaka.</p>
-        </div>
-        <Button variant="outline" asChild>
+        <SectionTitle eyebrow="Just added" title="Newest turfs" description="Fresh turfs added by owners across Dhaka." />
+        <Button variant="outline" className="rounded-full" asChild>
           <Link href="/turfs">See all turfs</Link>
         </Button>
       </div>
