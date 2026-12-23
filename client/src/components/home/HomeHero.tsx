@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { CheckCircle2Icon, SearchIcon, ZapIcon } from "lucide-react";
 
+import { Lightning } from "@/components/common/Lightning";
 import { WebPattern } from "@/components/common/WebPattern";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,18 +9,12 @@ const PROMISES = ["Live free slots", "No double booking", "bKash, Nagad or card"
 
 export function HomeHero() {
   return (
-    <section className="relative isolate overflow-hidden bg-deep">
-      <Image
-        src="https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1920&q=70"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover"
-      />
-      {/* Dark navy gradient over the photo keeps white text readable on any image. */}
-      <div className="absolute inset-0 -z-10 bg-linear-to-r from-deep via-deep/85 to-deep/40" />
-      <WebPattern />
+    <section className="relative isolate overflow-hidden bg-[radial-gradient(circle_at_75%_35%,oklch(0.24_0.07_262),oklch(0.1_0.03_262)_70%)]">
+      {/* Night scene made only from code: red web lines, a blue electric bolt and two soft glows. */}
+      <WebPattern color="oklch(0.62 0.22 25)" />
+      <Lightning />
+      <div className="absolute top-1/2 left-0 -z-10 size-96 -translate-y-1/2 rounded-full bg-pop/15 blur-3xl" />
+      <div className="absolute top-1/3 right-10 -z-10 size-80 rounded-full bg-volt/20 blur-3xl" />
 
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 text-white sm:py-28">
         <div className="animate-fade-up motion-reduce:animate-none">
@@ -30,7 +24,8 @@ export function HomeHero() {
         </div>
         <div className="animate-fade-up [animation-delay:100ms] motion-reduce:animate-none">
           <h1 className="max-w-3xl text-4xl font-extrabold sm:text-6xl">
-            Book your turf in <span className="text-pop">under a minute</span>
+            Book your turf in{" "}
+            <span className="text-pop [text-shadow:0_0_28px_oklch(0.68_0.21_25/0.6)]">under a minute</span>
           </h1>
         </div>
         <div className="animate-fade-up [animation-delay:150ms] motion-reduce:animate-none">
