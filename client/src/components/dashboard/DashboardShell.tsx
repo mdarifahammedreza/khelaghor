@@ -26,7 +26,7 @@ function SidebarLinks({ items }: { items: NavItem[] }) {
             href={item.href}
             className={cn(
               "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground",
-              isActive && "bg-primary/10 text-primary",
+              isActive && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground",
             )}
           >
             <item.icon className="size-4" /> {item.label}
@@ -60,9 +60,14 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6">
       <aside className="hidden w-56 shrink-0 lg:block">
         <div className="sticky top-20 space-y-4">
-          <div className="px-3">
-            <p className="font-semibold">{user.name}</p>
-            <p className="text-xs text-muted-foreground">{user.role}</p>
+          <div className="flex items-center gap-3 rounded-xl bg-pitch p-3 text-pitch-foreground">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lime font-bold text-lime-foreground">
+              {user.name[0]}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate font-semibold">{user.name}</p>
+              <p className="text-xs text-pitch-foreground/70">{user.role}</p>
+            </div>
           </div>
           <SidebarLinks items={items} />
         </div>
