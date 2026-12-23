@@ -7,7 +7,7 @@ import { MenuIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Skeleton } from "@/components/ui/skeleton";
+import { DashboardSkeleton } from "@/components/common/Skeletons";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/AuthProvider";
 import { NAV_ITEMS, type NavItem } from "./nav-items";
@@ -51,12 +51,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }, [isLoading, user, router, pathname]);
 
   if (isLoading || !user) {
-    return (
-      <div className="mx-auto flex max-w-7xl gap-6 px-4 py-8">
-        <Skeleton className="hidden h-64 w-56 lg:block" />
-        <Skeleton className="h-96 flex-1" />
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   const items = NAV_ITEMS[user.role];
