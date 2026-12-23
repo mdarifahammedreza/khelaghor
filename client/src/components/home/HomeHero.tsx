@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CheckCircle2Icon, SearchIcon, ZapIcon } from "lucide-react";
 
+import { BrokenGlass } from "@/components/common/BrokenGlass";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -19,8 +20,7 @@ export function HomeHero() {
       />
       {/* Dark green gradient over the photo keeps white text readable on any image. */}
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-pitch via-pitch/85 to-pitch/40" />
-      {/* A faint dot grid gives the hero some texture. Pure CSS, no image file. */}
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle,rgb(255_255_255/0.12)_1px,transparent_1px)] bg-size-[22px_22px]" />
+      <BrokenGlass />
 
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 text-white sm:py-28">
         <div className="animate-fade-up motion-reduce:animate-none">
