@@ -31,7 +31,7 @@ export function TurfFilters({ params, onChange, onClear }: Props) {
   }, [search, params.search, onChange]);
 
   return (
-    <div className="grid gap-3 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-6">
+    <div className="grid gap-3 rounded-lg border p-4 sm:grid-cols-2 lg:grid-cols-4">
       <div className="relative sm:col-span-2">
         <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
@@ -71,7 +71,7 @@ export function TurfFilters({ params, onChange, onClear }: Props) {
         </SelectContent>
       </Select>
 
-      <div className="flex gap-2">
+      <div className="flex gap-2 lg:col-span-2">
         {/* key resets the input when the URL value changes (e.g. after Clear). */}
         <Input
           key={`min-${params.minPrice ?? ""}`}
@@ -93,7 +93,7 @@ export function TurfFilters({ params, onChange, onClear }: Props) {
         />
       </div>
 
-      <div className="flex gap-2">
+      <div className="flex gap-2 lg:col-span-2">
         <Select value={params.sort ?? "newest"} onValueChange={(value) => onChange("sort", value)}>
           <SelectTrigger className="w-full" aria-label="Sort">
             <SelectValue />
