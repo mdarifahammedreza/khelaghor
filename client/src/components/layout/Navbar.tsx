@@ -27,7 +27,7 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-heading text-xl font-extrabold">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-pitch text-lime">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-deep text-pop">
             <VolleyballIcon className="size-5" />
           </span>
           <span>

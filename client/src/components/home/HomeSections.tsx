@@ -44,13 +44,13 @@ export function SportsCategories() {
               sizes="(min-width: 640px) 33vw, 100vw"
               className="-z-10 object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
             />
-            <div className="absolute inset-0 -z-10 bg-linear-to-t from-pitch via-pitch/40 to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-deep via-deep/40 to-transparent" />
             <div className="flex w-full items-end justify-between gap-3">
               <div>
                 <p className="font-heading text-2xl font-extrabold">{sport.label}</p>
                 <p className="text-sm text-white/80">{sport.text}</p>
               </div>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lime text-lime-foreground transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-pop text-pop-foreground transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
                 <ArrowRightIcon className="size-5" />
               </span>
             </div>
@@ -81,7 +81,7 @@ export function HowItWorks() {
                 <span aria-hidden className="absolute -top-2 right-3 font-heading text-7xl font-extrabold text-primary/10">
                   {index + 1}
                 </span>
-                <div className="flex size-12 items-center justify-center rounded-xl bg-pitch text-lime">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-deep text-pop">
                   <step.icon />
                 </div>
                 <p className="text-lg font-semibold">{step.title}</p>
@@ -134,7 +134,7 @@ export function Testimonials() {
                 <p className="leading-relaxed">{item.text}</p>
                 <div className="flex items-center gap-3">
                   {/* First letter as a simple avatar, no stock photos of fake people. */}
-                  <span className="flex size-9 items-center justify-center rounded-full bg-pitch text-sm font-bold text-lime">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-deep text-sm font-bold text-pop">
                     {item.name[0]}
                   </span>
                   <p className="text-sm font-medium text-muted-foreground">{item.name}</p>
@@ -181,11 +181,11 @@ export function Faq() {
 export function OwnerCta() {
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
-      <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-linear-to-br from-primary to-pitch p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
+      <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-linear-to-br from-primary to-deep p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
         <BrokenGlass />
-        <div className="absolute -right-16 -bottom-16 -z-10 size-64 rounded-full bg-lime/20 blur-3xl" />
+        <div className="absolute -right-16 -bottom-16 -z-10 size-64 rounded-full bg-pop/20 blur-3xl" />
         <div className="flex items-start gap-4">
-          <span className="hidden size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-lime sm:flex">
+          <span className="hidden size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-pop sm:flex">
             <StoreIcon className="size-7" />
           </span>
           <div className="space-y-2">
@@ -193,7 +193,7 @@ export function OwnerCta() {
             <p className="max-w-lg text-white/80">List it on KhelaGhor, get paid online and manage every booking from one dashboard.</p>
           </div>
         </div>
-        <Button size="lg" className="bg-lime text-lime-foreground hover:bg-lime/90" asChild>
+        <Button size="lg" className="bg-pop text-pop-foreground hover:bg-pop/90" asChild>
           <Link href="/register">
             List your turf <ArrowRightIcon />
           </Link>

@@ -24,7 +24,7 @@ export function TurfCard({ turf }: { turf: Turf }) {
         )}
         {/* Dark fade at the bottom so the price on the photo is always readable. */}
         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
-        <Badge className="absolute top-3 left-3 bg-lime text-lime-foreground">{SPORT_LABELS[turf.sport]}</Badge>
+        <Badge className="absolute top-3 left-3 bg-pop text-pop-foreground">{SPORT_LABELS[turf.sport]}</Badge>
         <p className="absolute bottom-3 left-3 text-white">
           <span className="font-heading text-xl font-extrabold">{formatPrice(turf.pricePerHour)}</span>
           <span className="text-sm text-white/80"> / hour</span>

@@ -60,13 +60,13 @@ export function DashboardShell({ children }: { children: ReactNode }) {
     <div className="mx-auto flex max-w-7xl gap-6 px-4 py-6">
       <aside className="hidden w-56 shrink-0 lg:block">
         <div className="sticky top-20 space-y-4">
-          <div className="flex items-center gap-3 rounded-xl bg-pitch p-3 text-pitch-foreground">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-lime font-bold text-lime-foreground">
+          <div className="flex items-center gap-3 rounded-xl bg-deep p-3 text-deep-foreground">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-pop font-bold text-pop-foreground">
               {user.name[0]}
             </span>
             <div className="min-w-0">
               <p className="truncate font-semibold">{user.name}</p>
-              <p className="text-xs text-pitch-foreground/70">{user.role}</p>
+              <p className="text-xs text-deep-foreground/70">{user.role}</p>
             </div>
           </div>
           <SidebarLinks items={items} />

@@ -18,17 +18,17 @@ export function StatsStrip() {
   ];
 
   return (
-    <section className="relative isolate overflow-hidden bg-pitch text-pitch-foreground">
+    <section className="relative isolate overflow-hidden bg-deep text-deep-foreground">
       <BrokenGlass className="opacity-70" />
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-10 md:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur-md">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-lime/15 text-lime">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-pop/15 text-pop">
               <stat.icon className="size-5" />
             </span>
             <div className="min-w-0">
-              <p className="font-heading text-2xl font-extrabold text-lime sm:text-3xl">{stat.value}</p>
-              <p className="text-xs text-pitch-foreground/70 sm:text-sm">{stat.label}</p>
+              <p className="font-heading text-2xl font-extrabold text-pop sm:text-3xl">{stat.value}</p>
+              <p className="text-xs text-deep-foreground/70 sm:text-sm">{stat.label}</p>
             </div>
           </div>
         ))}

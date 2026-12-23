@@ -9,7 +9,7 @@ const PROMISES = ["Live free slots", "No double booking", "bKash, Nagad or card"
 
 export function HomeHero() {
   return (
-    <section className="relative isolate overflow-hidden bg-pitch">
+    <section className="relative isolate overflow-hidden bg-deep">
       <Image
         src="https://images.unsplash.com/photo-1459865264687-595d652de67e?w=1920&q=70"
         alt=""
@@ -18,19 +18,19 @@ export function HomeHero() {
         sizes="100vw"
         className="-z-10 object-cover"
       />
-      {/* Dark green gradient over the photo keeps white text readable on any image. */}
-      <div className="absolute inset-0 -z-10 bg-linear-to-r from-pitch via-pitch/85 to-pitch/40" />
+      {/* Dark navy gradient over the photo keeps white text readable on any image. */}
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-deep via-deep/85 to-deep/40" />
       <BrokenGlass />
 
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 text-white sm:py-28">
         <div className="animate-fade-up motion-reduce:animate-none">
-          <p className="inline-flex items-center gap-2 rounded-full border border-lime/40 bg-lime/10 px-3 py-1 backdrop-blur-md text-sm font-medium text-lime">
+          <p className="inline-flex items-center gap-2 rounded-full border border-pop/40 bg-pop/10 px-3 py-1 backdrop-blur-md text-sm font-medium text-pop">
             <ZapIcon className="size-4" /> Football, cricket and badminton in Dhaka
           </p>
         </div>
         <div className="animate-fade-up [animation-delay:100ms] motion-reduce:animate-none">
           <h1 className="max-w-3xl text-4xl font-extrabold sm:text-6xl">
-            Book your turf in <span className="text-lime">under a minute</span>
+            Book your turf in <span className="text-pop">under a minute</span>
           </h1>
         </div>
         <div className="animate-fade-up [animation-delay:150ms] motion-reduce:animate-none">
@@ -50,7 +50,7 @@ export function HomeHero() {
                 className="border-0 pl-9 text-foreground shadow-none focus-visible:ring-0"
               />
             </div>
-            <Button type="submit" className="bg-lime text-lime-foreground hover:bg-lime/90">
+            <Button type="submit" className="bg-pop text-pop-foreground hover:bg-pop/90">
               Search
             </Button>
           </form>
@@ -58,7 +58,7 @@ export function HomeHero() {
         <ul className="flex animate-fade-up flex-wrap gap-x-6 gap-y-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/90 backdrop-blur-md [animation-delay:250ms] motion-reduce:animate-none">
           {PROMISES.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <CheckCircle2Icon className="size-4 text-lime" /> {item}
+              <CheckCircle2Icon className="size-4 text-pop" /> {item}
             </li>
           ))}
         </ul>
