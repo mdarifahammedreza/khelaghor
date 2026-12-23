@@ -2,6 +2,7 @@
 
 import { ErrorState } from "@/components/common/ErrorState";
 import { GlowBlobs } from "@/components/common/GlowBlobs";
+import { FadeIn } from "@/components/motion/FadeIn";
 import { StatCards } from "@/components/dashboard/StatCards";
 import { StatsCharts } from "@/components/dashboard/StatsCharts";
 import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
@@ -31,7 +32,9 @@ export default function DashboardOverviewPage() {
             <GlowBlobs />
             <StatCards cards={data.data.cards} />
           </div>
-          <StatsCharts stats={data.data} />
+          <FadeIn>
+            <StatsCharts stats={data.data} />
+          </FadeIn>
         </>
       )}
     </div>
