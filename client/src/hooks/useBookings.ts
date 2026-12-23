@@ -1,6 +1,6 @@
 "use client";
 
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery, useQueryClient, type UseQueryOptions } from "@tanstack/react-query";
 
 import { apiFetch } from "@/lib/api";
 import type { Booking, BookingStatus, ItemResponse, ListResponse, MessageResponse } from "@/types";
@@ -29,11 +29,14 @@ export function useOwnerBookings(params: ListParams) {
   });
 }
 
-export function useBooking(id: string | null) {
+type BookingQueryOptions = Pick<UseQueryOptions<ItemResponse<Booking>>, "refetchInterval">;
+
+export function useBooking(id: string | null, options: BookingQueryOptions = {}) {
   return useQuery({
     queryKey: ["booking", id],
     queryFn: () => apiFetch<ItemResponse<Booking>>(`/bookings/${id}`),
     enabled: Boolean(id),
+    ...options,
   });
 }
 
