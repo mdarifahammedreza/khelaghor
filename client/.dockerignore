@@ -1,0 +1,8 @@
+# Keep the build context small and never bake secrets into the image.
+node_modules
+.next
+*.tsbuildinfo
+*.log
+.env
+.env.*
+!.env.example
