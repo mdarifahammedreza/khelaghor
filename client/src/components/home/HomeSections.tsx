@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { BrokenGlass } from "@/components/common/BrokenGlass";
+import { WebPattern } from "@/components/common/WebPattern";
 import { GlowBlobs } from "@/components/common/GlowBlobs";import { SectionTitle } from "./SectionTitle";
 
 const photo = (id: string) => `https://images.unsplash.com/${id}?w=800&q=70`;
@@ -182,7 +182,7 @@ export function OwnerCta() {
   return (
     <section className="mx-auto max-w-6xl px-4 pb-16 sm:pb-20">
       <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-linear-to-br from-primary to-deep p-8 text-white sm:p-12 md:flex-row md:items-center md:justify-between">
-        <BrokenGlass />
+        <WebPattern />
         <div className="absolute -right-16 -bottom-16 -z-10 size-64 rounded-full bg-pop/20 blur-3xl" />
         <div className="flex items-start gap-4">
           <span className="hidden size-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-pop sm:flex">

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CheckCircle2Icon, SearchIcon, ZapIcon } from "lucide-react";
 
-import { BrokenGlass } from "@/components/common/BrokenGlass";
+import { WebPattern } from "@/components/common/WebPattern";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -20,7 +20,7 @@ export function HomeHero() {
       />
       {/* Dark navy gradient over the photo keeps white text readable on any image. */}
       <div className="absolute inset-0 -z-10 bg-linear-to-r from-deep via-deep/85 to-deep/40" />
-      <BrokenGlass />
+      <WebPattern />
 
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-20 text-white sm:py-28">
         <div className="animate-fade-up motion-reduce:animate-none">

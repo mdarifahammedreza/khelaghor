@@ -2,7 +2,7 @@
 
 import { ClockIcon, MapPinIcon, TrophyIcon, VolleyballIcon } from "lucide-react";
 
-import { BrokenGlass } from "@/components/common/BrokenGlass";
+import { WebPattern } from "@/components/common/WebPattern";
 import { useAreas, useTurfs } from "@/hooks/useTurfs";
 
 // Real numbers from the API, not made-up marketing numbers.
@@ -19,7 +19,7 @@ export function StatsStrip() {
 
   return (
     <section className="relative isolate overflow-hidden bg-deep text-deep-foreground">
-      <BrokenGlass className="opacity-70" />
+      <WebPattern className="opacity-70" />
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-10 md:grid-cols-4">
         {stats.map((stat) => (
           <div key={stat.label} className="flex items-center gap-3 rounded-2xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur-md">

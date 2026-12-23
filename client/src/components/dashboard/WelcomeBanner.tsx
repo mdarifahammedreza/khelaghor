@@ -1,4 +1,4 @@
-import { BrokenGlass } from "@/components/common/BrokenGlass";
+import { WebPattern } from "@/components/common/WebPattern";
 import type { User } from "@/types";
 
 const ROLE_LABELS = { PLAYER: "Player", OWNER: "Turf owner", ADMIN: "Admin" };
@@ -7,7 +7,7 @@ const ROLE_LABELS = { PLAYER: "Player", OWNER: "Turf owner", ADMIN: "Admin" };
 export function WelcomeBanner({ user, subtitle }: { user: User; subtitle: string }) {
   return (
     <div className="relative isolate overflow-hidden rounded-2xl bg-linear-to-br from-deep to-primary p-6 text-white sm:p-8">
-      <BrokenGlass />
+      <WebPattern />
       <div className="absolute -top-12 -right-12 -z-10 size-48 rounded-full bg-pop/20 blur-3xl" />
       <span className="inline-block rounded-full bg-pop px-3 py-0.5 text-xs font-semibold text-pop-foreground">
         {ROLE_LABELS[user.role]}
