@@ -32,7 +32,8 @@ for (const distance of RINGS) {
   }
 }
 
-export function WebPattern({ className }: { className?: string }) {
+// `color` is any CSS colour. Default white; the hero uses the brand red.
+export function WebPattern({ className, color = "white" }: { className?: string; color?: string }) {
   return (
     <svg
       aria-hidden
@@ -40,7 +41,7 @@ export function WebPattern({ className }: { className?: string }) {
       preserveAspectRatio="xMaxYMin slice"
       className={cn("pointer-events-none absolute inset-0 -z-10 size-full", className)}
       fill="none"
-      stroke="white"
+      stroke={color}
       strokeLinecap="round"
     >
       <g strokeOpacity={0.28} strokeWidth={1.4}>
