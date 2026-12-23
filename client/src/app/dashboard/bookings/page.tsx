@@ -5,6 +5,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 
 import { BookingCard } from "@/components/bookings/BookingCard";
+import { canPay, PayNowButton } from "@/components/bookings/PayNowButton";
 import { StatusTabs } from "@/components/bookings/StatusTabs";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -35,6 +36,7 @@ function PlayerActions({ booking }: { booking: Booking }) {
 
   return (
     <>
+      {canPay(booking) && <PayNowButton bookingId={booking.id} />}
       {booking.status === "PENDING" && (
         <ConfirmDialog
           trigger={<Button size="sm" variant="outline" disabled={cancelBooking.isPending}>Cancel</Button>}
