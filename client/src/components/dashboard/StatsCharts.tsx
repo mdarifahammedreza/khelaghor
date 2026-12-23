@@ -10,6 +10,13 @@ import type { Stats } from "@/types";
 // One brand colour for both charts: each chart has a single series, so no legend is needed.
 const BAR_COLOR = "var(--primary)";
 const AXIS_TEXT = { fill: "var(--muted-foreground)", fontSize: 12 };
+// recharts draws a white tooltip by default; theme colours keep it readable in dark mode too.
+const TOOLTIP_STYLE = {
+  background: "var(--popover)",
+  color: "var(--popover-foreground)",
+  border: "1px solid var(--border)",
+  borderRadius: 8,
+};
 
 const shortDay = (date: string) => formatDate(date).slice(0, 6); // "24 Dec"
 
@@ -49,7 +56,7 @@ function SeriesChart({ stats }: { stats: Stats }) {
                 <CartesianGrid vertical={false} stroke="var(--border)" />
                 <XAxis dataKey="day" tick={AXIS_TEXT} axisLine={false} tickLine={false} />
                 <YAxis allowDecimals={false} tick={AXIS_TEXT} axisLine={false} tickLine={false} />
-                <Tooltip cursor={{ fill: "var(--muted)" }} />
+                <Tooltip cursor={{ fill: "var(--muted)" }} contentStyle={TOOLTIP_STYLE} />
                 <Bar dataKey="value" name="Value" fill={BAR_COLOR} radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
@@ -82,7 +89,7 @@ function BreakdownChart({ stats }: { stats: Stats }) {
                 <CartesianGrid horizontal={false} stroke="var(--border)" />
                 <XAxis type="number" allowDecimals={false} tick={AXIS_TEXT} axisLine={false} tickLine={false} />
                 <YAxis type="category" dataKey="name" width={96} tick={AXIS_TEXT} axisLine={false} tickLine={false} />
-                <Tooltip cursor={{ fill: "var(--muted)" }} />
+                <Tooltip cursor={{ fill: "var(--muted)" }} contentStyle={TOOLTIP_STYLE} />
                 <Bar dataKey="value" name="Count" fill={BAR_COLOR} radius={[0, 4, 4, 0]} maxBarSize={24} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>

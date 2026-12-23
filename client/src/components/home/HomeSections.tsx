@@ -75,7 +75,7 @@ export function HowItWorks() {
         <SectionTitle eyebrow="Three steps" title="How it works" />
         <div className="grid gap-6 md:grid-cols-3">
           {STEPS.map((step, index) => (
-            <Card key={step.title} className="relative overflow-hidden border-white/70 bg-white/55 shadow-lg shadow-primary/5 backdrop-blur-md">
+            <Card key={step.title} className="relative overflow-hidden border-white/70 bg-white/55 shadow-lg shadow-primary/5 backdrop-blur-md dark:border-white/10 dark:bg-white/5">
               <CardContent className="space-y-3">
                 {/* Big faded step number in the corner, only for looks. */}
                 <span aria-hidden className="absolute -top-2 right-3 font-heading text-7xl font-extrabold text-primary/10">
@@ -128,7 +128,7 @@ export function Testimonials() {
         <SectionTitle eyebrow="Feedback" title="What players say" description="Sample feedback for this demo project." />
         <div className="grid gap-4 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
-            <Card key={item.name} className="border-white/70 bg-white/55 shadow-lg shadow-primary/5 backdrop-blur-md">
+            <Card key={item.name} className="border-white/70 bg-white/55 shadow-lg shadow-primary/5 backdrop-blur-md dark:border-white/10 dark:bg-white/5">
               <CardContent className="space-y-4">
                 <QuoteIcon className="size-8 text-primary/30" />
                 <p className="leading-relaxed">{item.text}</p>

@@ -40,7 +40,7 @@ export function HomeHero() {
         </div>
         {/* A plain GET form: submitting goes to /turfs?search=... and works even before JavaScript loads. */}
         <div className="w-full max-w-xl animate-fade-up [animation-delay:200ms] motion-reduce:animate-none">
-          <form action="/turfs" className="flex w-full gap-2 rounded-xl bg-white p-2 shadow-2xl shadow-black/30">
+          <form action="/turfs" className="flex w-full gap-2 rounded-xl bg-card p-2 shadow-2xl shadow-black/30">
             <div className="relative flex-1">
               <SearchIcon className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input

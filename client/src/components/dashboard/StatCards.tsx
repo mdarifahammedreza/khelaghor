@@ -33,9 +33,9 @@ const ICONS: Record<string, LucideIcon> = {
 // One colour per card position, so four cards never look the same.
 const TONES = [
   "bg-primary/10 text-primary",
-  "bg-sky-500/10 text-sky-600",
-  "bg-amber-500/10 text-amber-600",
-  "bg-violet-500/10 text-violet-600",
+  "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+  "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  "bg-violet-500/10 text-violet-600 dark:text-violet-400",
 ];
 
 export function StatCards({ cards }: { cards: Stats["cards"] }) {
@@ -45,7 +45,7 @@ export function StatCards({ cards }: { cards: Stats["cards"] }) {
         const Icon = ICONS[card.label] ?? ChartNoAxesColumnIcon;
         return (
           <StaggerItem key={card.label} index={index}>
-            <Card className="h-full border-white/70 bg-white/60 backdrop-blur-md transition-shadow hover:shadow-md">
+            <Card className="h-full border-white/70 bg-white/60 backdrop-blur-md dark:border-white/10 dark:bg-white/5 transition-shadow hover:shadow-md">
               <CardContent className="space-y-3">
                 <span className={`flex size-10 items-center justify-center rounded-xl ${TONES[index % TONES.length]}`}>
                   <Icon className="size-5" />
