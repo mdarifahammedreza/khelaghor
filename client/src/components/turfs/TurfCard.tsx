@@ -11,7 +11,7 @@ import type { Turf } from "@/types";
 
 export function TurfCard({ turf }: { turf: Turf }) {
   return (
-    <Card className="group overflow-hidden pt-0 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 motion-reduce:transform-none">
+    <Card className="group overflow-hidden pt-0 transition duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/25 hover:ring-1 hover:ring-primary/60 motion-reduce:transform-none">
       <div className="relative aspect-video bg-muted">
         {turf.images[0] && (
           <Image

@@ -35,7 +35,7 @@ export function SportsCategories() {
           <Link
             key={sport.value}
             href={`/turfs?sport=${sport.value}`}
-            className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-2xl p-5 text-white shadow-md"
+            className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-2xl p-5 text-white shadow-md ring-primary/70 transition-shadow hover:shadow-xl hover:shadow-primary/30 hover:ring-2"
           >
             <Image
               src={sport.image}
