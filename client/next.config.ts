@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 const apiUrl = process.env.API_URL ?? "http://localhost:5000";
 
 const nextConfig: NextConfig = {
+  // Builds a small self-contained server in .next/standalone for the Docker image. Vercel ignores it.
+  output: "standalone",
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${apiUrl}/api/:path*` }];
   },
