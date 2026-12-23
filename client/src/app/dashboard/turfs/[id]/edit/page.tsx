@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/dashboard/PageHeader";
 import { RequireRole } from "@/components/dashboard/RequireRole";
 import { TurfForm } from "@/components/turfs/TurfForm";
 import { Card, CardContent } from "@/components/ui/card";
-import { Skeleton } from "@/components/ui/skeleton";
+import { FormSkeleton } from "@/components/common/Skeletons";
 import { useTurf, useUpdateTurf } from "@/hooks/useTurfs";
 import { ApiError } from "@/lib/api";
 import type { TurfFormValues } from "@/lib/validators/turf";
@@ -29,7 +29,7 @@ function EditTurf({ id }: { id: string }) {
     }
   };
 
-  if (isLoading) return <Skeleton className="h-96 w-full" />;
+  if (isLoading) return <FormSkeleton fields={8} />;
   if (isError || !data) return <ErrorState error={error} onRetry={() => refetch()} />;
 
   const turf = data.data;
