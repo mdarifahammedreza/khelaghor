@@ -1,6 +1,7 @@
 "use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { formatHour } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Slot } from "@/types";
 
@@ -28,7 +29,7 @@ export function SlotPicker({ slots, isLoading, selectedHour, onSelect }: Props) 
 
   return (
     <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
         {slots.map((slot) => {
           const isDisabled = slot.isBooked || slot.isPast;
           const isSelected = slot.startHour === selectedHour;
@@ -39,6 +40,7 @@ export function SlotPicker({ slots, isLoading, selectedHour, onSelect }: Props) 
               disabled={isDisabled}
               onClick={() => onSelect(slot.startHour)}
               aria-pressed={isSelected}
+              aria-label={`${slot.label}${slot.isBooked ? " (booked)" : ""}`}
               className={cn(
                 "min-h-12 rounded-md border px-2 py-2 text-sm transition-colors",
                 "hover:border-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
@@ -47,7 +49,8 @@ export function SlotPicker({ slots, isLoading, selectedHour, onSelect }: Props) 
                 slot.isPast && !slot.isBooked && "cursor-not-allowed opacity-40",
               )}
             >
-              {slot.label}
+              {/* Each slot is one hour, so the start time is enough on the button. */}
+              {formatHour(slot.startHour)}
             </button>
           );
         })}
