@@ -4,6 +4,7 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { SiteBackdrop } from "@/components/layout/SiteBackdrop";
 import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/providers/AuthProvider";
 import { MotionProvider } from "@/providers/MotionProvider";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <QueryProvider>
             <AuthProvider>
               <MotionProvider>
+                <SiteBackdrop />
                 <Navbar />
                 <main className="flex-1">{children}</main>
                 <Footer />
