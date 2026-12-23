@@ -1,6 +1,7 @@
 import { Router } from 'express';
 
 import { authRouter } from './modules/auth/auth.routes';
+import { bookingsRouter } from './modules/bookings/bookings.routes';
 import { ownerRouter } from './modules/owner/owner.routes';
 import { turfsRouter } from './modules/turfs/turfs.routes';
 
@@ -14,3 +15,4 @@ apiRouter.get('/health', (_req, res) => {
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/turfs', turfsRouter);
 apiRouter.use('/owner', ownerRouter);
+apiRouter.use('/bookings', bookingsRouter);
