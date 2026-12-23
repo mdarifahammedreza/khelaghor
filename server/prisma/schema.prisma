@@ -9,3 +9,99 @@ datasource db {
   url       = env("DATABASE_URL") // Neon pooled connection, used by the app
   directUrl = env("DIRECT_URL") // Neon direct connection, used by migrations
 }
+
+enum Role {
+  PLAYER
+  OWNER
+  ADMIN
+}
+
+enum Sport {
+  FOOTBALL
+  CRICKET
+  BADMINTON
+}
+
+enum BookingStatus {
+  PENDING
+  PAID
+  APPROVED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  INITIATED
+  VALID
+  FAILED
+  CANCELLED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String? // null for Google-only accounts
+  googleId     String?   @unique
+  photoUrl     String?
+  role         Role      @default(PLAYER)
+  isBlocked    Boolean   @default(false)
+  turfs        Turf[]
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Turf {
+  id           String    @id @default(cuid())
+  owner        User      @relation(fields: [ownerId], references: [id])
+  ownerId      String
+  name         String
+  description  String
+  area         String
+  address      String
+  sport        Sport
+  pricePerHour Int // whole BDT, no floats for money
+  openHour     Int
+  closeHour    Int
+  images       String[]
+  isActive     Boolean   @default(true)
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([area, sport, pricePerHour])
+}
+
+model Booking {
+  id        String        @id @default(cuid())
+  player    User          @relation(fields: [playerId], references: [id])
+  playerId  String
+  turf      Turf          @relation(fields: [turfId], references: [id])
+  turfId    String
+  date      DateTime      @db.Date
+  startHour Int // one booking = one 1-hour slot starting at this hour
+  amount    Int
+  status    BookingStatus @default(PENDING)
+  holdUntil DateTime // a PENDING booking holds the slot until this time
+  payment   Payment?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([playerId])
+  @@index([turfId, date])
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  booking   Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId String        @unique
+  tranId    String        @unique
+  valId     String?
+  amount    Int
+  status    PaymentStatus @default(INITIATED)
+  raw       Json?
+  paidAt    DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
