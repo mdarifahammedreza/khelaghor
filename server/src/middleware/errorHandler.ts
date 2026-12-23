@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { Prisma } from '@prisma/client';
-import { ZodError } from 'zod';
+import { ZodError, z } from 'zod';
 
 import { HttpError } from '../lib/http-error';
 
@@ -12,7 +12,7 @@ export const errorHandler = (err: unknown, _req: Request, res: Response, _next: 
   }
 
   if (err instanceof ZodError) {
-    res.status(400).json({ message: 'Validation failed', errors: err.flatten().fieldErrors });
+    res.status(400).json({ message: 'Validation failed', errors: z.flattenError(err).fieldErrors });
     return;
   }
 
