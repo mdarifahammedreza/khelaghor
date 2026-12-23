@@ -40,3 +40,18 @@ export type Turf = {
 
 export type Slot = { startHour: number; label: string; isBooked: boolean; isPast: boolean };
 export type SlotsResponse = { date: string; price: number; slots: Slot[] };
+
+export type Booking = {
+  id: string;
+  playerId: string;
+  turfId: string;
+  date: string;
+  startHour: number;
+  amount: number;
+  status: BookingStatus;
+  holdUntil: string;
+  createdAt: string;
+  turf: { id: string; name: string; area: string; ownerId: string; images: string[] };
+  player: { id: string; name: string; email: string };
+  payment: { id: string; tranId: string; status: PaymentStatus; amount: number; paidAt: string | null } | null;
+};
