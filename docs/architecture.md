@@ -138,7 +138,7 @@ model Booking {
   amount     Int
   status     BookingStatus @default(PENDING)
   holdUntil  DateTime
-  payment    Payment?
+  payments   Payment[]     // every attempt; a failed card can be retried
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
   @@index([playerId])
@@ -148,15 +148,19 @@ model Booking {
 model Payment {
   id         String        @id @default(cuid())
   booking    Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
-  bookingId  String        @unique
-  tranId     String        @unique
+  bookingId  String
+  tranId     String        @unique   // new tran_id per attempt
   valId      String?
+  sessionKey String?
+  bankTranId String?                 // needed for a refund
   amount     Int
   status     PaymentStatus @default(INITIATED)
+  reviewNote String?                 // money taken but booking not confirmed (hold expired, high risk)
   raw        Json?
   paidAt     DateTime?
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
+  @@index([bookingId])
 }
 ```
 
@@ -190,16 +194,15 @@ List shape: `{ "data": T[], "meta": { "page", "limit", "total", "totalPages" } }
 | DELETE | /turfs/:id | verifyToken, verifyRole('OWNER','ADMIN') | owner own; admin any; 409 if active bookings |
 | GET | /owner/turfs | verifyToken, verifyRole('OWNER') | |
 | POST | /bookings | verifyToken, verifyRole('PLAYER'), validate | PENDING + holdUntil = now + 15 min; 409 on clash |
-| GET | /bookings/me | verifyToken, verifyRole('PLAYER') | includes payment + turf |
+| GET | /bookings/me | verifyToken, verifyRole('PLAYER') | includes payments (newest first) + turf |
 | GET | /bookings/:id | verifyToken | player own / turf owner / admin |
 | PATCH | /bookings/:id/cancel | verifyToken, verifyRole('PLAYER') | own, PENDING only |
 | DELETE | /bookings/:id | verifyToken, verifyRole('PLAYER') | own, PENDING or CANCELLED only |
 | GET | /owner/bookings | verifyToken, verifyRole('OWNER') | filter by status |
 | PATCH | /owner/bookings/:id/status | verifyToken, verifyRole('OWNER'), validate | uses allowedTransitions |
 | POST | /payments/init/:bookingId | verifyToken, verifyRole('PLAYER') | returns `{ data: { url } }` |
-| POST | /payments/success, /fail, /cancel | urlencoded | validate with SSLCommerz, 303 redirect to client |
+| POST | /payments/success, /fail, /cancel | urlencoded | verify_sign hash, then validation API, 303 redirect to client `?booking=<id>` |
 | POST | /payments/ipn | urlencoded | same validation, idempotent |
-| GET | /payments/me | verifyToken, verifyRole('PLAYER') | |
 | GET | /admin/users | verifyToken, verifyAdmin | search, role, page |
 | PATCH | /admin/users/:id/role | verifyToken, verifyAdmin, validate | admin cannot demote self |
 | PATCH | /admin/users/:id/block | verifyToken, verifyAdmin, validate | `{ isBlocked }`; cannot block self |
