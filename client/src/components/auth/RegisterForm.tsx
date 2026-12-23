@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -16,10 +15,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { ApiError } from "@/lib/api";
 import { registerSchema, type RegisterValues } from "@/lib/validators/auth";
+import { hardNavigate } from "@/lib/navigation";
 import { useAuth } from "@/providers/AuthProvider";
 
 export function RegisterForm() {
-  const router = useRouter();
   const { register: registerUser } = useAuth();
 
   const form = useForm<RegisterValues>({
@@ -32,7 +31,7 @@ export function RegisterForm() {
     try {
       await registerUser({ name: values.name, email: values.email, password: values.password, role: values.role });
       toast.success("Account created!");
-      router.replace("/dashboard");
+      hardNavigate("/dashboard");
     } catch (error) {
       if (error instanceof ApiError && error.errors) {
         // Show server field errors (400) under the matching inputs.
@@ -100,7 +99,7 @@ export function RegisterForm() {
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <Separator className="flex-1" /> OR <Separator className="flex-1" />
         </div>
-        <GoogleButton onSuccess={() => router.replace("/dashboard")} />
+        <GoogleButton onSuccess={() => hardNavigate("/dashboard")} />
 
         <p className="text-center text-sm text-muted-foreground">
           Already have an account?{" "}

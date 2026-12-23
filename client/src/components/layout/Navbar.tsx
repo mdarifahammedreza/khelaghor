@@ -6,6 +6,7 @@ import { MenuIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { hardNavigate } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/AuthProvider";
 import { UserMenu } from "./UserMenu";
@@ -77,7 +78,7 @@ export function Navbar() {
                 </Link>
               ))}
               {user ? (
-                <button type="button" onClick={logout} className="rounded-md px-3 py-2 text-left hover:bg-muted">
+                <button type="button" onClick={async () => { await logout(); hardNavigate("/"); }} className="rounded-md px-3 py-2 text-left hover:bg-muted">
                   Logout ({user.name})
                 </button>
               ) : (

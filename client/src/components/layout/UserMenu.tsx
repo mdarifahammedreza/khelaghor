@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { LayoutDashboardIcon, LogOutIcon, UserIcon } from "lucide-react";
 import { toast } from "sonner";
 
@@ -16,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { User } from "@/types";
+import { hardNavigate } from "@/lib/navigation";
 import { useAuth } from "@/providers/AuthProvider";
 
 export function initials(name: string) {
@@ -28,13 +28,12 @@ export function initials(name: string) {
 }
 
 export function UserMenu({ user }: { user: User }) {
-  const router = useRouter();
   const { logout } = useAuth();
 
   const handleLogout = async () => {
     await logout();
     toast.success("Logged out");
-    router.replace("/");
+    hardNavigate("/");
   };
 
   return (

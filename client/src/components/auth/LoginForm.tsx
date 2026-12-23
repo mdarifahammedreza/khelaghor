@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
@@ -16,15 +16,17 @@ import { Separator } from "@/components/ui/separator";
 import { ApiError } from "@/lib/api";
 import { safeRedirect } from "@/lib/redirect";
 import { loginSchema, type LoginValues } from "@/lib/validators/auth";
+import { hardNavigate } from "@/lib/navigation";
 import { useAuth } from "@/providers/AuthProvider";
 
 export function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const { login } = useAuth();
 
   // After login, go back to the page the user wanted (e.g. /dashboard/bookings).
   const redirectTo = safeRedirect(searchParams.get("redirect"));
+
+  const goToRedirect = () => hardNavigate(redirectTo);
 
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
@@ -36,7 +38,7 @@ export function LoginForm() {
     try {
       await login(values);
       toast.success("Welcome back!");
-      router.replace(redirectTo);
+      goToRedirect();
     } catch (error) {
       toast.error(error instanceof ApiError ? error.message : "Login failed");
     }
@@ -68,7 +70,7 @@ export function LoginForm() {
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <Separator className="flex-1" /> OR <Separator className="flex-1" />
         </div>
-        <GoogleButton onSuccess={() => router.replace(redirectTo)} />
+        <GoogleButton onSuccess={goToRedirect} />
 
         <p className="text-center text-sm text-muted-foreground">
           New here?{" "}
