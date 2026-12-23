@@ -1,31 +1,48 @@
+import Image from "next/image";
 import Link from "next/link";
-import { CalendarCheckIcon, CreditCardIcon, MapPinIcon, SearchIcon } from "lucide-react";
+import { ArrowRightIcon, CalendarCheckIcon, CreditCardIcon, MapPinIcon, SearchIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { SectionTitle } from "./SectionTitle";
 
+const photo = (id: string) => `https://images.unsplash.com/${id}?w=800&q=70`;
+
+// Same photos the seed uses for each sport, so the home page matches the turf cards.
 const SPORTS = [
-  { value: "FOOTBALL", label: "Football", emoji: "⚽", text: "5, 6 and 7-a-side turfs" },
-  { value: "CRICKET", label: "Cricket", emoji: "🏏", text: "Box cricket and practice nets" },
-  { value: "BADMINTON", label: "Badminton", emoji: "🏸", text: "Indoor wooden courts" },
+  { value: "FOOTBALL", label: "Football", image: photo("photo-1574629810360-7efbbe195018"), text: "5, 6 and 7-a-side turfs" },
+  { value: "CRICKET", label: "Cricket", image: photo("photo-1540747913346-19e32dc3e97e"), text: "Box cricket and practice nets" },
+  { value: "BADMINTON", label: "Badminton", image: photo("photo-1626224583764-f87db24ac4ea"), text: "Indoor wooden courts" },
 ];
 
 export function SportsCategories() {
   return (
-    <section className="mx-auto max-w-6xl space-y-6 px-4 py-16">
-      <h2 className="text-3xl font-bold">What do you want to play?</h2>
+    <section className="mx-auto max-w-6xl space-y-8 px-4 py-16 sm:py-20">
+      <SectionTitle eyebrow="Pick a sport" title="What do you want to play?" />
       <div className="grid gap-4 sm:grid-cols-3">
         {SPORTS.map((sport) => (
-          <Link key={sport.value} href={`/turfs?sport=${sport.value}`}>
-            <Card className="h-full transition-colors hover:border-primary">
-              <CardContent className="space-y-2">
-                <p className="text-4xl" aria-hidden>
-                  {sport.emoji}
-                </p>
-                <p className="text-lg font-semibold">{sport.label}</p>
-                <p className="text-sm text-muted-foreground">{sport.text}</p>
-              </CardContent>
-            </Card>
+          <Link
+            key={sport.value}
+            href={`/turfs?sport=${sport.value}`}
+            className="group relative isolate flex aspect-[4/3] items-end overflow-hidden rounded-2xl p-5 text-white shadow-md"
+          >
+            <Image
+              src={sport.image}
+              alt=""
+              fill
+              sizes="(min-width: 640px) 33vw, 100vw"
+              className="-z-10 object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none"
+            />
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-pitch via-pitch/40 to-transparent" />
+            <div className="flex w-full items-end justify-between gap-3">
+              <div>
+                <p className="font-heading text-2xl font-extrabold">{sport.label}</p>
+                <p className="text-sm text-white/80">{sport.text}</p>
+              </div>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-lime text-lime-foreground transition-transform group-hover:translate-x-1 motion-reduce:transform-none">
+                <ArrowRightIcon className="size-5" />
+              </span>
+            </div>
           </Link>
         ))}
       </div>
@@ -41,20 +58,24 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="bg-muted/40">
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-16">
-        <h2 className="text-3xl font-bold">How it works</h2>
+    <section className="bg-primary/5">
+      <div className="mx-auto max-w-6xl space-y-10 px-4 py-16 sm:py-20">
+        <SectionTitle eyebrow="Three steps" title="How it works" />
         <div className="grid gap-6 md:grid-cols-3">
           {STEPS.map((step, index) => (
-            <div key={step.title} className="space-y-2">
-              <div className="flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                <step.icon />
-              </div>
-              <p className="font-semibold">
-                {index + 1}. {step.title}
-              </p>
-              <p className="text-sm text-muted-foreground">{step.text}</p>
-            </div>
+            <Card key={step.title} className="relative overflow-hidden border-primary/10">
+              <CardContent className="space-y-3">
+                {/* Big faded step number in the corner, only for looks. */}
+                <span aria-hidden className="absolute -top-2 right-3 font-heading text-7xl font-extrabold text-primary/10">
+                  {index + 1}
+                </span>
+                <div className="flex size-12 items-center justify-center rounded-xl bg-pitch text-lime">
+                  <step.icon />
+                </div>
+                <p className="text-lg font-semibold">{step.title}</p>
+                <p className="text-sm text-muted-foreground">{step.text}</p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
