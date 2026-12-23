@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Bangers, Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import { Footer } from "@/components/layout/Footer";
@@ -28,6 +28,13 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["500", "600", "700", "800"],
 });
 
+// Comic-book style font, only for the big page and section titles (h1, h2).
+const bangers = Bangers({
+  variable: "--font-bangers",
+  subsets: ["latin"],
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "KhelaGhor | Book turfs in Dhaka",
@@ -38,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${jakarta.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${jakarta.variable} ${bangers.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? ""}>
           <QueryProvider>

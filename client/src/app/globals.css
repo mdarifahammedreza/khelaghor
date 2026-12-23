@@ -14,6 +14,7 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-jakarta);
+  --font-display: var(--font-bangers);
   /* Brand extras: "deep" is the dark navy for dark sections, "pop" is the bright red for highlights.
      Dark navy text on the pop red keeps buttons readable (white on that red is too low contrast). */
   --color-deep: oklch(0.24 0.07 262);
@@ -137,10 +138,15 @@
   html {
     @apply font-sans;
   }
-  h1,
-  h2,
   h3 {
     @apply font-heading tracking-tight;
+  }
+  /* Bangers has one weight only. font-synthesis: none stops the browser from faking a smudgy
+     bold when a title also has a font-bold class. */
+  h1,
+  h2 {
+    @apply font-display tracking-wide;
+    font-synthesis: none;
   }
 }
 @keyframes shimmer {
