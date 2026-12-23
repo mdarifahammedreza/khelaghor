@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MenuIcon } from "lucide-react";
+import { MenuIcon, VolleyballIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -24,20 +24,25 @@ export function Navbar() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <Link href="/" className="text-xl font-bold text-primary">
-          KhelaGhor
+        <Link href="/" className="flex items-center gap-2 font-heading text-xl font-extrabold">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-pitch text-lime">
+            <VolleyballIcon className="size-5" />
+          </span>
+          <span>
+            Khela<span className="text-primary">Ghor</span>
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-1 rounded-full border bg-muted/60 p-1 md:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               className={cn(
-                "text-sm font-medium text-muted-foreground hover:text-foreground",
-                isActive(link.href) && "text-foreground",
+                "rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground",
+                isActive(link.href) && "bg-background text-foreground shadow-sm",
               )}
             >
               {link.label}
