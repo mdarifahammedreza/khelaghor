@@ -12,6 +12,7 @@ export type AdminPayment = {
   amount: number;
   status: PaymentStatus;
   paidAt: string | null;
+  reviewNote: string | null;
   createdAt: string;
   booking: {
     id: string;

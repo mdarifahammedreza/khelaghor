@@ -53,7 +53,8 @@ export type Booking = {
   createdAt: string;
   turf: { id: string; name: string; area: string; ownerId: string; images: string[] };
   player: { id: string; name: string; email: string };
-  payment: { id: string; tranId: string; status: PaymentStatus; amount: number; paidAt: string | null } | null;
+  // Every payment attempt, newest first. payments[0] is the latest.
+  payments: { id: string; tranId: string; status: PaymentStatus; amount: number; paidAt: string | null }[];
 };
 
 export type Stats = {

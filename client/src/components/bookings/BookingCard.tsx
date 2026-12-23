@@ -35,7 +35,7 @@ export function BookingCard({ booking, showPlayer, actions }: { booking: Booking
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-semibold">{formatPrice(booking.amount)}</span>
           <BookingStatusBadge status={booking.status} />
-          <PaymentStatusBadge status={booking.payment?.status} />
+          <PaymentStatusBadge status={booking.payments[0]?.status} />
           {actions}
         </div>
       </CardContent>
