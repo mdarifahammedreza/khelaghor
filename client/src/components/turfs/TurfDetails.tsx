@@ -74,10 +74,13 @@ export function TurfDetails({ id }: { id: string }) {
         <p className="leading-relaxed text-muted-foreground">{turf.description}</p>
       </div>
 
-      <Card className="h-fit lg:sticky lg:top-20 lg:col-span-2">
+      {/* Frosted glass booking card with a red-to-blue strip on top; stays in view while you scroll. */}
+      <Card className="h-fit overflow-hidden border-white/70 bg-white/60 pt-0 shadow-xl shadow-primary/10 backdrop-blur-md lg:sticky lg:top-20 lg:col-span-2 dark:border-white/10 dark:bg-white/5">
+        <div className="h-1.5 bg-linear-to-r from-pop to-volt" />
         <CardHeader>
-          <CardTitle>
-            {formatPrice(turf.pricePerHour)} <span className="text-sm font-normal text-muted-foreground">/ hour</span>
+          <CardTitle className="flex items-baseline gap-1">
+            <span className="font-display text-4xl tracking-wide text-primary">{formatPrice(turf.pricePerHour)}</span>
+            <span className="text-sm font-normal text-muted-foreground">/ hour</span>
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
