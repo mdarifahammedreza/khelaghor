@@ -19,3 +19,24 @@ export type ListMeta = { page: number; limit: number; total: number; totalPages:
 export type ItemResponse<T> = { data: T };
 export type ListResponse<T> = { data: T[]; meta: ListMeta };
 export type MessageResponse = { message: string };
+
+export type Turf = {
+  id: string;
+  ownerId: string;
+  name: string;
+  description: string;
+  area: string;
+  address: string;
+  sport: Sport;
+  pricePerHour: number;
+  openHour: number;
+  closeHour: number;
+  images: string[];
+  isActive: boolean;
+  createdAt: string;
+  owner?: { id: string; name: string };
+  _count?: { bookings: number };
+};
+
+export type Slot = { startHour: number; label: string; isBooked: boolean; isPast: boolean };
+export type SlotsResponse = { date: string; price: number; slots: Slot[] };
