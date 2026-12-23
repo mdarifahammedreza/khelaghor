@@ -49,7 +49,7 @@ function TurfRow({ turf }: { turf: Turf }) {
       </TableCell>
       <TableCell>{SPORT_LABELS[turf.sport]}</TableCell>
       <TableCell>{formatPrice(turf.pricePerHour)}</TableCell>
-      <TableCell className="whitespace-nowrap">
+      <TableCell className="hidden whitespace-nowrap xl:table-cell">
         {formatHour(turf.openHour)} - {formatHour(turf.closeHour)}
       </TableCell>
       <TableCell>{turf._count?.bookings ?? 0}</TableCell>
@@ -120,7 +120,7 @@ function MyTurfs() {
                 <TableHead>Turf</TableHead>
                 <TableHead>Sport</TableHead>
                 <TableHead>Price</TableHead>
-                <TableHead>Hours</TableHead>
+                <TableHead className="hidden xl:table-cell">Hours</TableHead>
                 <TableHead>Bookings</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
