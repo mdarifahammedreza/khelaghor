@@ -1,5 +1,6 @@
 "use client";
 
+import { ChartColumnIcon, ChartBarIcon } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,7 +37,9 @@ function SeriesChart({ stats }: { stats: Stats }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">{stats.seriesLabel}</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+          <ChartColumnIcon className="size-4 text-primary" /> {stats.seriesLabel}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {hasData ? (
@@ -66,7 +69,9 @@ function BreakdownChart({ stats }: { stats: Stats }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-base">{stats.breakdownLabel}</CardTitle>
+        <CardTitle className="flex items-center gap-2 text-base font-semibold">
+          <ChartBarIcon className="size-4 text-primary" /> {stats.breakdownLabel}
+        </CardTitle>
       </CardHeader>
       <CardContent>
         {data.length > 0 ? (
