@@ -47,7 +47,7 @@ function SeriesChart({ stats }: { stats: Stats }) {
                 <XAxis dataKey="day" tick={AXIS_TEXT} axisLine={false} tickLine={false} />
                 <YAxis allowDecimals={false} tick={AXIS_TEXT} axisLine={false} tickLine={false} />
                 <Tooltip cursor={{ fill: "var(--muted)" }} />
-                <Bar dataKey="value" name="Value" fill={BAR_COLOR} radius={[4, 4, 0, 0]} maxBarSize={32} />
+                <Bar dataKey="value" name="Value" fill={BAR_COLOR} radius={[4, 4, 0, 0]} maxBarSize={32} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -78,7 +78,7 @@ function BreakdownChart({ stats }: { stats: Stats }) {
                 <XAxis type="number" allowDecimals={false} tick={AXIS_TEXT} axisLine={false} tickLine={false} />
                 <YAxis type="category" dataKey="name" width={96} tick={AXIS_TEXT} axisLine={false} tickLine={false} />
                 <Tooltip cursor={{ fill: "var(--muted)" }} />
-                <Bar dataKey="value" name="Count" fill={BAR_COLOR} radius={[0, 4, 4, 0]} maxBarSize={24} />
+                <Bar dataKey="value" name="Count" fill={BAR_COLOR} radius={[0, 4, 4, 0]} maxBarSize={24} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
