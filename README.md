@@ -5,11 +5,17 @@ slot and pay online with SSLCommerz; owners manage their turfs and bookings; an 
 
 | | |
 | --- | --- |
-| Website | `<add after deploy>` |
-| API | `<add after deploy>` |
+| Website | https://khelaghor-web.onrender.com |
+| API | https://khelaghor-api.onrender.com (health: [`/api/health`](https://khelaghor-api.onrender.com/api/health)) |
+| Demo video 1 | [Google Drive](https://drive.google.com/file/d/1wPRX5Id8YHDbGpoAHr4zHdgQwx-76ADL/view?usp=sharing) |
+| Demo video 2 | [Google Drive](https://drive.google.com/file/d/1yaEtRQ58yIaWrpbHDXxcDerW-Vo_Y8w6/view?usp=sharing) |
 | Admin login | admin@khelaghor.dev / Admin@123 |
 | Owner login | owner@khelaghor.dev / Owner@123 |
 | Player login | player@khelaghor.dev / Player@123 |
+
+The logins are seeded demo accounts for testing only. Both services run on Render's free plan (`render.yaml`), so they
+sleep after 15 minutes without traffic: the first request can take 30 to 50 seconds. Online payment uses SSLCommerz
+sandbox placeholders until real sandbox credentials are set in the Render dashboard.
 
 This repository holds both apps:
 

@@ -1,0 +1,56 @@
+# Render Blueprint: free Postgres + free Express API (server/).
+# The web client (client/) is deployed separately on Vercel.
+databases:
+  - name: khelaghor-db
+    plan: free
+    databaseName: khelaghor
+    user: khelaghor
+
+services:
+  - type: web
+    name: khelaghor-api
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: server
+    # Free plan has no pre-deploy step, so migrations and the first-run seed happen in the build.
+    buildCommand: npm ci --include=dev && npm run build && npx prisma migrate deploy && npx tsx prisma/seed-if-empty.ts
+    # Render sets RENDER_EXTERNAL_URL itself; use it as SERVER_URL unless one is set.
+    startCommand: SERVER_URL="${SERVER_URL:-$RENDER_EXTERNAL_URL}" npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase: { name: khelaghor-db, property: connectionString }
+      - key: DIRECT_URL
+        fromDatabase: { name: khelaghor-db, property: connectionString }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # The Next.js client URL (khelaghor-web below).
+      - key: CLIENT_URL
+        value: https://khelaghor-web.onrender.com
+      - key: GOOGLE_CLIENT_ID
+        value: google-login-not-configured
+      # Placeholders so the API boots; set real SSLCommerz sandbox values in the Render dashboard.
+      - key: SSLC_STORE_ID
+        value: not-configured
+      - key: SSLC_STORE_PASS
+        value: not-configured
+      - key: SSLC_IS_LIVE
+        value: "false"
+
+  # Next.js client. The browser calls /api on this site; Next.js forwards it to the API (see next.config.ts).
+  - type: web
+    name: khelaghor-web
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: client
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npx next start -p $PORT
+    envVars:
+      - key: API_URL
+        value: https://khelaghor-api.onrender.com
