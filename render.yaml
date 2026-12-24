@@ -29,9 +29,9 @@ services:
         generateValue: true
       - key: JWT_EXPIRES_IN
         value: 7d
-      # Replace with the real Vercel URL after the client is deployed.
+      # The Next.js client URL (khelaghor-web below).
       - key: CLIENT_URL
-        value: https://khelaghor.vercel.app
+        value: https://khelaghor-web.onrender.com
       - key: GOOGLE_CLIENT_ID
         value: google-login-not-configured
       # Placeholders so the API boots; set real SSLCommerz sandbox values in the Render dashboard.
@@ -41,3 +41,16 @@ services:
         value: not-configured
       - key: SSLC_IS_LIVE
         value: "false"
+
+  # Next.js client. The browser calls /api on this site; Next.js forwards it to the API (see next.config.ts).
+  - type: web
+    name: khelaghor-web
+    runtime: node
+    plan: free
+    branch: main
+    rootDir: client
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npx next start -p $PORT
+    envVars:
+      - key: API_URL
+        value: https://khelaghor-api.onrender.com
